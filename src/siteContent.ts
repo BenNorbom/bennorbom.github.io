@@ -93,7 +93,7 @@ export const SITE_CONTENT: SiteContentData = {
     "shortBio": "Interactive portfolio of research, neural stimulation visualization software, embedded motion planning, and real-time relativistic ray tracing.",
     "siteUrl": "https://bennorbom.github.io/",
     "githubUrl": "https://github.com/BenNorbom",
-    "linkedinUrl": "https://www.linkedin.com/in/benjamin-norbom/"
+    "linkedinUrl": "https://www.linkedin.com/in/benjamin-norbom-730620304/"
   },
   "hero": {
     "eyebrow": "",
