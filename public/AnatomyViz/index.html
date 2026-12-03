@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b0f17" />
+    <title>AnatomyViz is now Prosect</title>
+    <!--
+      AnatomyViz was renamed Prosect and moved to /Prosect/. This page answers the old address:
+      Home Screen icons, bookmarks and old account emails. It removes the old offline worker, then
+      goes to the new address, keeping ?query and #hash (account confirmation links carry their sign-in there).
+      If this device has study that isn't saved to an account, it first offers to save a copy.
+    -->
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0f17; color: #e6e9ef;
+             font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding: 24px; box-sizing: border-box; }
+      main { max-width: 420px; display: none; }
+      h1 { font-size: 24px; margin: 0 0 8px; }
+      p { color: #a8b0bf; margin: 0 0 14px; }
+      a.button, button { display: block; width: 100%; box-sizing: border-box; text-align: center; padding: 14px; border-radius: 12px;
+                         font: inherit; font-weight: 600; border: 0; margin-bottom: 10px; text-decoration: none; cursor: pointer; }
+      a.button { background: #34d399; color: #04130d; }
+      button { background: #1f2633; color: #e6e9ef; }
+      small { color: #7d8597; }
+    </style>
+    <script>
+      var target = '/Prosect/' + location.search + location.hash
+      try {
+        navigator.serviceWorker && navigator.serviceWorker.getRegistrations().then(function (rs) {
+          rs.forEach(function (r) { if (/\/AnatomyViz\/$/.test(r.scope)) r.unregister() })
+        })
+      } catch (e) {}
+      var progress = null, signedIn = false
+      try {
+        progress = localStorage.getItem('anatomyviz.progress')
+        signedIn = !!localStorage.getItem('anatomyviz.account')
+      } catch (e) {}
+      var hasStudy = false
+      try { hasStudy = !!progress && Object.keys(JSON.parse(progress).items || {}).length > 0 } catch (e) {}
+      // Nothing to lose here (or it is already in the account, or this is a sign-in link): go straight there.
+      if (!hasStudy || signedIn || /access_token|type=|error=/.test(location.hash + location.search)) location.replace(target)
+    </script>
+  </head>
+  <body>
+    <main id="moved">
+      <h1>AnatomyViz is now Prosect</h1>
+      <p>Same app, new name and address: <b>bennorbom.github.io/Prosect</b>.</p>
+      <p>Your progress on this phone isn't saved to an account yet. Prosect now asks you to sign in. When you do, choose
+        <b>Add it to my account</b> to keep this progress. If your progress isn't there when you open Prosect, save a copy here first,
+        then import it in Prosect under <b>Settings → Your progress → Import</b>.</p>
+      <a class="button" id="go" href="/Prosect/">Open Prosect</a>
+      <button id="save" type="button">Save a copy of my progress</button>
+      <small>Tip: open Prosect in Safari and add it to your Home Screen again, then delete the old AnatomyViz icon.</small>
+    </main>
+    <script>
+      document.getElementById('go').href = target
+      document.getElementById('moved').style.display = 'block'
+      document.getElementById('save').onclick = function () {
+        var name = 'anatomyviz-progress-' + new Date().toISOString().slice(0, 10) + '.json'
+        var file = new File([progress], name, { type: 'application/json' })
+        // iPhone: the share sheet ("Save to Files"); elsewhere: a normal download.
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file] }).catch(function () {})
+          return
+        }
+        var a = document.createElement('a')
+        a.href = URL.createObjectURL(file)
+        a.download = name
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+      }
+    </script>
+  </body>
+</html>

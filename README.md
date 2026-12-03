@@ -20,29 +20,28 @@ Official interactive website showcasing **Benjamin Norbom**'s research, visualiz
 |---|---|---|
 | `/` | About me + links to everything | `index.html`, `src/pages/home.ts` |
 | `/research/` | DBS research + 3D visualizer | `research/index.html`, `src/simulations/dbs/` |
-| `/anatomy/` | AnatomyViz download + install instructions | `anatomy/index.html`, `src/simulations/anatomyviz/` |
+| `/anatomy/` | Prosect download (Windows + Mac) + install instructions | `anatomy/index.html`, `src/simulations/prosect/` |
 | `/black-hole/` | Black hole simulation + wallpaper download | `black-hole/index.html`, `src/simulations/blackhole/` |
 | `/project-64/` | Project 64 simulator | `project-64/index.html`, `src/simulations/project64/` |
+| `/admin/` | Site owner sign-in (turns on text editing in that browser; not in the menu, not indexed) | `admin/index.html`, `src/admin/` |
 
-The header, footer and menu are in `src/layout.ts`. Don't add a page at `/AnatomyViz/`: that address belongs to the AnatomyViz repo's iPhone app.
+The header, footer and menu are in `src/layout.ts`. Don't add a page at `/Prosect/`: that address belongs to the Prosect repo's iPhone app (addresses are case-sensitive). `public/prosect/` and `public/AnatomyViz/` only redirect there (AnatomyViz was Prosect's old name).
 
-The AnatomyViz download button finds the newest installer on the AnatomyViz GitHub releases when the page opens, so a new AnatomyViz release needs no website change.
+The Prosect download buttons find the newest Windows and Mac installers on the Prosect GitHub releases when the page opens, so a new Prosect release needs no website change.
 
-## Editing the text
+## Editing the text (admin)
 
-All text lives in [`src/content.json`](./src/content.json). Change it right on the website:
+All text lives in [`src/content.json`](./src/content.json). The site owner edits it on the website itself:
 
-1. Click **Edit** at the bottom right of any page (or add `?edit` to the address).
-2. Click any text and type. Blue outlines are page text; purple outlines are labels and buttons. Use the page menu in the editor bar to move between pages while editing.
-3. **Locally** (`npm run dev`): every edit is saved straight into `src/content.json`.
-   **On the live site**: edits are kept as a draft in your browser. Click **Publish** to commit them to GitHub; the site rebuilds in about a minute. **Discard draft** throws them away.
+1. Open **https://bennorbom.github.io/admin/** and sign in with the admin account.
+2. Go to any page and click **✎ Edit text** in the Admin bar at the bottom. Click any text and type. Blue outlines are page text; purple outlines are labels and buttons. The page menu in the bar moves between pages while editing.
+3. Edits are kept in your browser until you click **Publish**; visitors see them on their next page load. **Discard changes** throws away what you haven't published.
 
-The first time you publish from a browser, it asks for a GitHub token, which it keeps in that browser only:
+Visitors never see the editor or download its code. Only accounts listed in the Supabase table `site_admins` can publish: the database refuses anyone else.
 
-1. Open GitHub → **Settings → Developer settings → Fine-grained personal access tokens → Generate new token** (the editor's **Create a token** link opens this page).
-2. **Repository access:** *Only select repositories* → `BenNorbom/bennorbom.github.io`.
-3. **Permissions → Repository permissions → Contents:** *Read and write*.
-4. Generate it, copy it, and paste it into the editor.
+How it works: published edits are one row in the Supabase table `site_content` (the same Supabase project as Prosect's accounts). Every page loads that row before it draws (and falls back to the built text after 1.5 s). Every earlier version is kept in `site_content_history`. The deploy workflow copies the edits into `src/content.json` before every build and once a day (`scripts/pull-content.mjs`), so the repository always holds a recent copy. Text you change in `src/content.json` by hand shows on the site unless that same text was edited on the admin page, which wins.
+
+**One-time setup:** run [`supabase/site-admin.sql`](./supabase/site-admin.sql) in the Supabase SQL Editor, with your email in its last statement, after creating your account (on `/admin/` → Create account, or in the Prosect app) and confirming the email. In Supabase → Authentication → URL Configuration, add `https://bennorbom.github.io/admin/` to **Redirect URLs** so confirmation and password-reset emails come back to the admin page.
 
 Labels and buttons that have no named key are stored in `textOverrides` (original text → new text) and replaced wherever that text appears.
 

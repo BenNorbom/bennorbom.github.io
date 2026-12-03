@@ -3,10 +3,12 @@ name: Deploy Benjamin Norbom Website to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 8 * * *" # daily: copy text published from /admin/ into src/content.json (and keeps the Supabase project awake)
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -29,6 +31,17 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Copy the text published from the admin page into src/content.json
+        run: node scripts/pull-content.mjs
+
+      - name: Save that copy in the repository
+        run: |
+          if git diff --quiet -- src/content.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Copy website text published from the admin page" -- src/content.json
+          git push || echo "Could not push the text copy (the branch moved); the next run will try again."
 
       - name: Build production static site
         run: npm run build

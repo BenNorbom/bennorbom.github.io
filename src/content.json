@@ -19,7 +19,7 @@
   "nav": {
     "home": "About Me",
     "dbsResearch": "DBS Research",
-    "anatomyViz": "AnatomyViz",
+    "prosect": "Prosect",
     "blackHole": "Black Hole Simulation",
     "project64": "Project 64",
     "paperButton": "Published Paper",
@@ -42,13 +42,13 @@
   },
   "blackHole": {
     "eyebrow": "",
-    "title": "Relativistic Kerr Black Hole Simulation & Desktop Wallpaper",
+    "title": "Black Hole Desktop Wallpaper",
     "simTitle": "Asterion — Relativistic Black Hole Passage",
     "description": "I developed a simulation of a supermassive blackhole for my wallpaper. Drag anywhere in the viewport to look around. Feel free to download!",
     "download": {
       "badge": "WINDOWS 10 / 11 (x64) · ALL SCREEN SIZES & DPI SCALES",
       "title": "Download Black Hole Live Wallpaper",
-      "subtitle": "Runs the elliptical Kerr black-hole simulation directly behind your Windows desktop icons across any screen resolution, aspect ratio, or DPI scale. Automatically pauses GPU rendering whenever another window covers the screen, and includes system-tray & lock-screen controls.",
+      "subtitle": "Runs blackhole simulation directly behind your Windows desktop icons across any screen resolution, aspect ratio, or DPI scale. Automatically pauses GPU rendering whenever another window covers the screen, and includes system-tray & lock-screen controls.",
       "buttonLabel": "Download Wallpaper Installer (.exe)",
       "fileName": "Black-Hole-Wallpaper-1.0.0-setup.exe",
       "downloadUrl": "https://github.com/BenNorbom/bennorbom.github.io/releases/download/v1.0.0/Black-Hole-Wallpaper-1.0.0-setup.exe",
@@ -63,8 +63,7 @@
   },
   "footer": {
     "copyrightName": "Benjamin Norbom",
-    "note": "",
-    "editLabel": "Edit"
+    "note": ""
   },
   "home": {
     "exploreTitle": "Research & Projects",
@@ -74,10 +73,10 @@
         "blurb": "Machine learning models that predict neural activation from DBS settings nearly five orders of magnitude faster than the gold standard, with an interactive 3D brain visualizer.",
         "cta": "Read about the research"
       },
-      "anatomyViz": {
-        "title": "AnatomyViz",
-        "blurb": "A 3D anatomy learning app for Windows and iPhone: guided lessons, quizzes and labelling on a full 3D model of the human body.",
-        "cta": "Download AnatomyViz"
+      "prosect": {
+        "title": "Prosect",
+        "blurb": "A free 3D anatomy learning app for Windows, Mac and iPhone: guided lessons, quizzes and labelling on a full 3D model of the human body.",
+        "cta": "Download Prosect"
       },
       "blackHole": {
         "title": "Black Hole Simulation",
@@ -91,10 +90,10 @@
       }
     }
   },
-  "anatomyViz": {
+  "prosect": {
     "eyebrow": "",
-    "title": "AnatomyViz — 3D Anatomy Learning App",
-    "description": "I built AnatomyViz to help me learn anatomy before medical school. Instead of flashcards, it teaches on a full 3D model of the human body: you rotate the model, click structures to identify them, and work through guided lessons that build each region up layer by layer.\n\nThe model includes bones, muscles, organs, arteries, veins, nerves and the spinal cord, built from the BodyParts3D and Z-Anatomy open anatomy datasets. Every label comes from the source data, and the build checks positions and left/right sides automatically so that what you learn is accurate.",
+    "title": "Prosect: 3D Anatomy Learning App",
+    "description": "Prosect is a free app for anyone who wants to learn human anatomy, whether you're a student, a teacher, an artist or just curious. Instead of flashcards, it teaches on a full 3D model of the human body: you rotate the model, click structures to identify them, and work through guided lessons that build each region up layer by layer.\n\nThe model includes bones, muscles, organs, arteries, veins, nerves and the spinal cord, built from the BodyParts3D and Z-Anatomy open anatomy datasets. Every label comes from the source data, and the build checks positions and left/right sides automatically so that what you learn is accurate.",
     "features": {
       "f1": {
         "title": "Guided lessons",
@@ -113,47 +112,61 @@
         "text": "Origin, insertion, innervation and action for each muscle, reviewed against reference sources."
       },
       "f5": {
-        "title": "Windows and iPhone",
-        "text": "A desktop app for Windows and a web app you can add to your iPhone's Home Screen. Both work offline."
+        "title": "Windows, Mac and iPhone",
+        "text": "Desktop apps for Windows and Mac, and a web app you can add to your iPhone's Home Screen. All of them work offline once you've signed in."
       },
       "f6": {
         "title": "Progress that follows you",
-        "text": "Create a free account in Settings to keep your progress in sync between your computer and your phone."
+        "text": "Sign in with a free account and your progress stays in sync between your computer and your phone."
       }
     },
     "download": {
-      "badge": "WINDOWS 10 / 11 (x64) · FREE",
-      "title": "Download AnatomyViz for Windows",
-      "subtitle": "Installs in a minute and updates itself automatically when a new version is released.",
-      "buttonLabel": "Download Installer (.exe)",
+      "title": "Download Prosect",
+      "subtitle": "Free. The Windows app updates itself automatically; the Mac app tells you when a new version is out.",
+      "windows": {
+        "badge": "WINDOWS 10 / 11 (x64)",
+        "buttonLabel": "Download for Windows (.exe)"
+      },
+      "mac": {
+        "badge": "macOS 11 OR LATER · APPLE SILICON & INTEL",
+        "buttonLabel": "Download for Mac (.dmg)"
+      },
       "releasesLabel": "All versions and release notes"
     },
     "phone": {
       "title": "Use it on iPhone",
-      "text": "No download needed: AnatomyViz also runs in Safari and can be added to your Home Screen like an app.",
-      "buttonLabel": "Open AnatomyViz for iPhone",
-      "url": "https://bennorbom.github.io/AnatomyViz/"
+      "text": "No download needed: Prosect also runs in Safari and can be added to your Home Screen like an app.",
+      "buttonLabel": "Open Prosect for iPhone",
+      "url": "https://bennorbom.github.io/Prosect/"
     },
     "install": {
       "title": "How to install",
       "windows": {
         "title": "Windows",
-        "step1": "Click Download Installer above. Your browser saves a file named AnatomyViz-Setup followed by the version number.",
+        "step1": "Click Download for Windows above. Your browser saves a file named Prosect-Setup followed by the version number.",
         "step2": "Open the downloaded file. Because the installer is not code-signed, Windows may show \"Windows protected your PC\". Click More info, then Run anyway.",
         "step3": "If the installer asks who to install for, choose Only for me (no administrator password needed). Keep the suggested folder and click Install.",
-        "step4": "Open AnatomyViz from the desktop shortcut or the Start menu.",
+        "step4": "Open Prosect from the desktop shortcut or the Start menu, then sign in or create a free account.",
+        "step5": ""
+      },
+      "mac": {
+        "title": "Mac",
+        "step1": "Click Download for Mac above. Your browser saves a file named Prosect followed by the version number, ending in .dmg. It runs on both Apple Silicon and Intel Macs.",
+        "step2": "Open the downloaded file and drag Prosect onto the Applications folder.",
+        "step3": "Open Prosect from Applications. The app is not signed by Apple, so the first time macOS says it can't verify it: click Done, open System Settings → Privacy & Security, scroll down and click Open Anyway, then confirm.",
+        "step4": "If macOS instead says Prosect \"is damaged and can't be opened\", open Terminal, run xattr -cr /Applications/Prosect.app and open it again.",
         "step5": ""
       },
       "iphone": {
         "title": "iPhone",
-        "step1": "Open bennorbom.github.io/AnatomyViz in Safari.",
+        "step1": "Open bennorbom.github.io/Prosect in Safari.",
         "step2": "Tap the Share button, then Add to Home Screen, then Add.",
-        "step3": "Open AnatomyViz from your Home Screen. The 3D model downloads the first time; after that it works offline.",
+        "step3": "Open Prosect from your Home Screen and sign in or create a free account. The 3D model downloads the first time; after that it works offline.",
         "step4": ""
       },
       "updates": {
         "title": "Updates and your progress",
-        "text": "The Windows app checks for updates when it starts, downloads them in the background and shows Restart to update when one is ready. The iPhone app updates the next time you open it with an internet connection. Your progress is kept through every update."
+        "text": "The Windows app checks for updates when it starts, downloads them in the background and shows Restart to update when one is ready. The Mac app shows a Download button when a new version is out: install it the same way as the first time. The iPhone app updates the next time you open it with an internet connection. Your progress is saved to your account and kept through every update."
       }
     },
     "credits": "3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0 and CC BY-SA 2.1 JP), and Z-Anatomy by Gauthier Kervyn and contributors (CC BY-SA 4.0). Anatomical information is for study and is not medical advice.",
