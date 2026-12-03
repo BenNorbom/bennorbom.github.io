@@ -723,8 +723,8 @@ export function mountDbsBrainSection(container: HTMLElement): () => void {
   void (async () => {
     try {
       const [metaRes, binRes] = await Promise.all([
-        fetch('./data/synthetic_dbs_meta.json'),
-        fetch('./data/synthetic_dbs_atlas.bin'),
+        fetch('/data/synthetic_dbs_meta.json'),
+        fetch('/data/synthetic_dbs_atlas.bin'),
       ])
       if (!metaRes.ok || !binRes.ok) {
         throw new Error('Failed to load synthetic DBS atlas files.')

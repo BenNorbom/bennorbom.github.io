@@ -14,13 +14,37 @@ Official interactive website showcasing **Benjamin Norbom**'s research, visualiz
 
 ---
 
-## Editing Website Text (`src/siteContent.ts`)
+## Pages
 
-All visible titles, subtitles, concise descriptions, paper citations, and download labels live in a single file:
+| Address | Page | File |
+|---|---|---|
+| `/` | About me + links to everything | `index.html`, `src/pages/home.ts` |
+| `/research/` | DBS research + 3D visualizer | `research/index.html`, `src/simulations/dbs/` |
+| `/anatomy/` | AnatomyViz download + install instructions | `anatomy/index.html`, `src/simulations/anatomyviz/` |
+| `/black-hole/` | Black hole simulation + wallpaper download | `black-hole/index.html`, `src/simulations/blackhole/` |
+| `/project-64/` | Project 64 simulator | `project-64/index.html`, `src/simulations/project64/` |
 
-- [`src/siteContent.ts`](./src/siteContent.ts)
+The header, footer and menu are in `src/layout.ts`. Don't add a page at `/AnatomyViz/`: that address belongs to the AnatomyViz repo's iPhone app.
 
-Edit any string in `src/siteContent.ts` and save — Vite updates the browser immediately.
+The AnatomyViz download button finds the newest installer on the AnatomyViz GitHub releases when the page opens, so a new AnatomyViz release needs no website change.
+
+## Editing the text
+
+All text lives in [`src/content.json`](./src/content.json). Change it right on the website:
+
+1. Click **Edit** at the bottom right of any page (or add `?edit` to the address).
+2. Click any text and type. Blue outlines are page text; purple outlines are labels and buttons. Use the page menu in the editor bar to move between pages while editing.
+3. **Locally** (`npm run dev`): every edit is saved straight into `src/content.json`.
+   **On the live site**: edits are kept as a draft in your browser. Click **Publish** to commit them to GitHub; the site rebuilds in about a minute. **Discard draft** throws them away.
+
+The first time you publish from a browser, it asks for a GitHub token, which it keeps in that browser only:
+
+1. Open GitHub → **Settings → Developer settings → Fine-grained personal access tokens → Generate new token** (the editor's **Create a token** link opens this page).
+2. **Repository access:** *Only select repositories* → `BenNorbom/bennorbom.github.io`.
+3. **Permissions → Repository permissions → Contents:** *Read and write*.
+4. Generate it, copy it, and paste it into the editor.
+
+Labels and buttons that have no named key are stored in `textOverrides` (original text → new text) and replaced wherever that text appears.
 
 ---
 
