@@ -1,29 +1,31 @@
 /**
  * The site owner's text editor (admin version of the site). Loaded only in a browser that has
- * signed in on /admin/, and shown only if that account is a site admin.
+ * signed in on /admin/ with the admin username and password.
  *
  * - Text with a named key (data-edit-key) is stored at that key (e.g. "prosect.title").
  * - Any other text (simulation labels, buttons, notes) is stored in textOverrides as
  *   original text → replacement, and replaced wherever that text appears.
  *
- * Edits are kept as a draft in this browser until "Publish", which saves them to Supabase;
- * visitors see them on their next page load.
+ * Edits are kept as a draft in this browser until "Publish", which commits src/content.json to
+ * GitHub; the site rebuilds with them in about a minute.
  */
-import type { Session } from '@supabase/supabase-js'
 import {
   ADMIN_DRAFT_KEY,
+  ADMIN_PENDING_KEY,
+  ADMIN_TOKEN_KEY,
   BUILT_CONTENT,
-  PUBLISHED_EDITS,
   SITE_CONTENT,
+  adminToken,
   applyEdits,
   diffEdits,
   readDraft,
+  readPending,
   type SiteContentData,
   type SiteEdits,
 } from '../siteContent'
 import { PAGE_HREF, esc } from '../layout'
 import { SKIP_TAGS, applyOverrides, getAt, norm, originalOf, setAt, syncEmptyTextBoxes } from '../textDisplay'
-import { currentSession, errorText, isAdmin, publishEdits, supabase } from './client'
+import { AdminError, errorText, publishEdits } from './auth'
 
 const EDITING_KEY = 'siteAdmin.editing'
 
@@ -48,17 +50,12 @@ const sameEdits = (a: SiteEdits, b: SiteEdits) =>
   JSON.stringify(applyEdits(BUILT_CONTENT, a)) === JSON.stringify(applyEdits(BUILT_CONTENT, b))
 
 export async function mountAdminEditor(): Promise<void> {
-  let session: Session | null
-  try {
-    session = await currentSession()
-    if (!session || !(await isAdmin(session))) return
-  } catch {
-    return
-  }
+  if (!adminToken()) return
 
   const root = document.querySelector<HTMLElement>('#app')!
   const working: SiteContentData = structuredClone(SITE_CONTENT)
-  let published: SiteEdits = PUBLISHED_EDITS ?? { text: {}, overrides: { ...BUILT_CONTENT.textOverrides } }
+  // What the site has (or will have once it has rebuilt with the last publish).
+  let published: SiteEdits = readPending() ?? { text: {}, overrides: { ...BUILT_CONTENT.textOverrides } }
   const draft = readDraft()
   if (draft && sameEdits(draft, published)) localStorage.removeItem(ADMIN_DRAFT_KEY) // already published
 
@@ -137,15 +134,16 @@ export async function mountAdminEditor(): Promise<void> {
   async function publish() {
     status('Publishing…', 'busy')
     try {
-      const fresh = await currentSession()
-      if (!fresh) throw new Error('Your sign-in has expired. Sign in again on /admin/ (your changes are kept), then Publish.')
+      const token = adminToken()
+      if (!token) throw new Error('You were signed out. Sign in again on /admin/ (your changes are kept), then Publish.')
       const edits = diffEdits(working, BUILT_CONTENT)
-      await publishEdits(edits, fresh)
+      await publishEdits(token, edits)
       published = edits
+      localStorage.setItem(ADMIN_PENDING_KEY, JSON.stringify({ at: Date.now(), edits }))
       localStorage.removeItem(ADMIN_DRAFT_KEY)
-      status('✓ Published. Visitors see it the next time they load a page.', 'ok')
+      status('✓ Published. The website shows it in about a minute, once it has rebuilt.', 'ok')
     } catch (err) {
-      status(errorText(err), 'error')
+      status(err instanceof AdminError && err.badKey ? `${err.message} (Your changes are kept.)` : errorText(err), 'error')
     }
     refreshButtons()
   }
@@ -291,8 +289,8 @@ export async function mountAdminEditor(): Promise<void> {
   })
 
   // Signed out in another tab: stop offering to edit.
-  supabase().auth.onAuthStateChange((event) => {
-    if (event === 'SIGNED_OUT') {
+  window.addEventListener('storage', (e) => {
+    if (e.key === ADMIN_TOKEN_KEY && !adminToken()) {
       setEditMode(false)
       bar.remove()
     }

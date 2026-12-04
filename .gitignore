@@ -1,5 +1,4 @@
-scripts/*
-!scripts/pull-content.mjs
+scripts/
 node_modules/
 dist/
 wallpaper-app/scripts/

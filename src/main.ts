@@ -2,7 +2,7 @@ import './style.css'
 import { renderHeader, renderFooter, type PageId } from './layout'
 import { renderHome } from './pages/home'
 import { initMobileAdaptation } from './mobileMode'
-import { BUILT_CONTENT, SITE_CONTENT, applyEdits, fetchPublishedEdits, hasAdminSession, readDraft, setSiteContent } from './siteContent'
+import { BUILT_CONTENT, SITE_CONTENT, adminToken, applyEdits, readDraft, readPending, setSiteContent } from './siteContent'
 import { syncEmptyTextBoxes, watchOverrides } from './textDisplay'
 
 initMobileAdaptation()
@@ -19,10 +19,10 @@ const SECTION_BG: Record<Exclude<PageId, 'home'>, string> = {
   admin: '',
 }
 
-/** Leftovers of the old in-page editor (GitHub token, drafts): no longer used. */
+/** Leftovers of earlier editors (public editor with GitHub token, Supabase sign-in): no longer used. */
 function forgetOldEditor(): void {
   try {
-    for (const k of ['siteEditor.draft', 'siteEditor.published', 'siteEditor.token']) localStorage.removeItem(k)
+    for (const k of ['siteEditor.draft', 'siteEditor.published', 'siteEditor.token', 'sb-bztyjczryenlukfttmoa-auth-token']) localStorage.removeItem(k)
     for (const k of ['siteEditor.open', 'siteEditor.editing']) sessionStorage.removeItem(k)
   } catch {
     /* storage blocked */
@@ -31,12 +31,11 @@ function forgetOldEditor(): void {
 
 async function start(): Promise<void> {
   forgetOldEditor()
-  // The text edits published from the admin page (falls back to the built text if they can't be loaded quickly).
-  const published = await fetchPublishedEdits()
-  let content = applyEdits(BUILT_CONTENT, published)
-  const admin = hasAdminSession()
-  if (admin) content = applyEdits(content, readDraft()) // the admin's unpublished edits, in their browser only
-  setSiteContent(content, published)
+  let content = BUILT_CONTENT
+  const admin = !!adminToken()
+  // In the admin's browser only: what they just published (until the rebuilt site has it) and unpublished edits.
+  if (admin) content = applyEdits(applyEdits(content, readPending()), readDraft())
+  setSiteContent(content)
 
   const app = document.querySelector<HTMLDivElement>('#app')!
   app.innerHTML = `
@@ -60,7 +59,7 @@ async function start(): Promise<void> {
   syncEmptyTextBoxes(SITE_CONTENT)
   watchOverrides(app, () => SITE_CONTENT.textOverrides)
 
-  // Only someone who has signed in on /admin/ loads the editor; visitors never download it.
+  // Only the admin, signed in on /admin/, loads the editor; visitors never download it.
   if (admin && page !== 'admin') (await import('./admin/editor')).mountAdminEditor()
 }
 

@@ -33,15 +33,15 @@ The Prosect download buttons find the newest Windows and Mac installers on the P
 
 All text lives in [`src/content.json`](./src/content.json). The site owner edits it on the website itself:
 
-1. Open **https://bennorbom.github.io/admin/** and sign in with the admin account.
+1. Open **https://bennorbom.github.io/admin/** and sign in with the admin username and password.
 2. Go to any page and click **✎ Edit text** in the Admin bar at the bottom. Click any text and type. Blue outlines are page text; purple outlines are labels and buttons. The page menu in the bar moves between pages while editing.
-3. Edits are kept in your browser until you click **Publish**; visitors see them on their next page load. **Discard changes** throws away what you haven't published.
+3. Edits are kept in your browser until you click **Publish**, which commits `src/content.json` to GitHub; the site rebuilds with them in about a minute. **Discard changes** throws away what you haven't published.
 
-Visitors never see the editor or download its code. Only accounts listed in the Supabase table `site_admins` can publish: the database refuses anyone else.
+Visitors never see the editor or download its code.
 
-How it works: published edits are one row in the Supabase table `site_content` (the same Supabase project as Prosect's accounts). Every page loads that row before it draws (and falls back to the built text after 1.5 s). Every earlier version is kept in `site_content_history`. The deploy workflow copies the edits into `src/content.json` before every build and once a day (`scripts/pull-content.mjs`), so the repository always holds a recent copy. Text you change in `src/content.json` by hand shows on the site unless that same text was edited on the admin page, which wins.
+**How the sign-in works without a server** (`src/admin/auth.ts`): the site is static, so there is nothing that could check a password. Instead, the username and password unlock a GitHub key: a fine-grained token that can only change this repository's files, stored in [`public/admin-lock.json`](./public/admin-lock.json) encrypted with AES-256-GCM under a key derived from the username and password (PBKDF2-SHA256, 600,000 rounds). Signing in means decrypting it; without the right username and password the key can't be read, and without the key nothing can be changed. Because the encrypted file is public, the password must be strong (at least 12 characters; a browser-generated password is best).
 
-**One-time setup:** run [`supabase/site-admin.sql`](./supabase/site-admin.sql) in the Supabase SQL Editor, with your email in its last statement, after creating your account (on `/admin/` → Create account, or in the Prosect app) and confirming the email. In Supabase → Authentication → URL Configuration, add `https://bennorbom.github.io/admin/` to **Redirect URLs** so confirmation and password-reset emails come back to the admin page.
+**One-time setup:** open `/admin/` (it shows a setup form while `public/admin-lock.json` doesn't exist), choose a username and password, and paste a GitHub key: GitHub → Settings → Developer settings → **Fine-grained tokens → Generate new token**, *Only select repositories* → `BenNorbom/bennorbom.github.io`, **Contents: Read and write**, longest expiration. The setup form links to that page. When the key expires, sign in and use **Change username, password or GitHub key** to paste a new one. A forgotten password can't be recovered: delete `public/admin-lock.json` in the repository and set up again.
 
 Labels and buttons that have no named key are stored in `textOverrides` (original text → new text) and replaced wherever that text appears.
 

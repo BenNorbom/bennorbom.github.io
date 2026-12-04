@@ -1,15 +1,13 @@
 /**
  * ============================================================================
- * SITE TEXT & LINKS
+ * SITE TEXT & LINKS — stored in src/content.json
  * ============================================================================
  * Every heading, paragraph, button label, link and download path on the website
  * lives in src/content.json.
  *
- * The site owner edits text on the admin version of the site (/admin/, sign in with the
- * admin account). Published edits are stored in Supabase (table public.site_content, see
- * supabase/site-admin.sql) and every page applies them when it loads, so they are live at once.
- * Once a day the deploy workflow also copies them into src/content.json (scripts/pull-content.mjs),
- * so the repository always holds a recent copy and the site still shows them if Supabase is down.
+ * The site owner edits it on the admin version of the site: sign in on /admin/ with the admin
+ * username and password, then click text on any page. "Publish" commits src/content.json to
+ * GitHub and the site rebuilds in about a minute (see src/admin/).
  *
  * `textOverrides` holds edits to text that has no named key (simulation labels,
  * buttons and so on): original text → replacement text.
@@ -19,16 +17,16 @@ import { getAt, setAt } from './textDisplay'
 
 export type SiteContentData = typeof contentJson & { textOverrides: Record<string, string> }
 
-/** The content this build was made from. */
+/** The content this build was made from (what visitors see). */
 export const BUILT_CONTENT = contentJson as SiteContentData
 
-// Public project settings (the publishable key only allows what the database's row-level security allows).
-export const SUPABASE_URL = 'https://bztyjczryenlukfttmoa.supabase.co'
-export const SUPABASE_KEY = 'sb_publishable_qzbAzBkST6lSaMx-JdYKUQ_CT-fxWpV'
-/** Where supabase-js keeps the admin's sign-in. Visitors who never signed in don't have it. */
-export const SESSION_KEY = 'sb-bztyjczryenlukfttmoa-auth-token'
 /** The admin's unpublished edits in this browser (SiteEdits). */
 export const ADMIN_DRAFT_KEY = 'siteAdmin.draft'
+/** What the admin last published ({ at, edits }), shown in their browser until the rebuilt site has it. */
+export const ADMIN_PENDING_KEY = 'siteAdmin.pending'
+const PENDING_MS = 15 * 60 * 1000
+/** The unlocked GitHub key: sessionStorage (this tab) or localStorage ("keep me signed in"). */
+export const ADMIN_TOKEN_KEY = 'siteAdmin.token'
 
 /**
  * Text edits on top of src/content.json.
@@ -78,51 +76,48 @@ export function diffEdits(working: SiteContentData, base: SiteContentData): Site
   return { text, overrides: { ...(working.textOverrides ?? {}) } }
 }
 
+export const sameContent = (a: SiteContentData, b: SiteContentData): boolean => JSON.stringify(a) === JSON.stringify(b)
+
+function readJson(key: string): unknown {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? 'null')
+  } catch {
+    return null
+  }
+}
+
 export function readDraft(): SiteEdits | null {
-  try {
-    const v = JSON.parse(localStorage.getItem(ADMIN_DRAFT_KEY) ?? 'null')
-    return isSiteEdits(v) ? v : null
-  } catch {
-    return null
-  }
+  const v = readJson(ADMIN_DRAFT_KEY)
+  return isSiteEdits(v) ? v : null
 }
 
-export const hasAdminSession = (): boolean => {
-  try {
-    return !!localStorage.getItem(SESSION_KEY)
-  } catch {
-    return false
+/** The admin's last publish, while the site is still rebuilding with it (then it is forgotten). */
+export function readPending(): SiteEdits | null {
+  const v = readJson(ADMIN_PENDING_KEY) as { at?: number; edits?: unknown } | null
+  if (!v || typeof v.at !== 'number' || !isSiteEdits(v.edits)) return null
+  if (Date.now() - v.at > PENDING_MS || sameContent(applyEdits(BUILT_CONTENT, v.edits), BUILT_CONTENT)) {
+    try {
+      localStorage.removeItem(ADMIN_PENDING_KEY)
+    } catch {
+      /* ignore */
+    }
+    return null
   }
+  return v.edits
 }
 
-/** The published edits, or null if they can't be loaded within `timeoutMs` (the built text is shown then). */
-export async function fetchPublishedEdits(timeoutMs = 1500): Promise<SiteEdits | null> {
-  const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+export function adminToken(): string | null {
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/site_content?id=eq.1&select=edits`, {
-      headers: { apikey: SUPABASE_KEY, Accept: 'application/json' },
-      signal: ctrl.signal,
-      cache: 'no-store',
-    })
-    if (!res.ok) return null
-    const rows = (await res.json()) as { edits: unknown }[]
-    return isSiteEdits(rows[0]?.edits) ? rows[0].edits : null
+    return sessionStorage.getItem(ADMIN_TOKEN_KEY) ?? localStorage.getItem(ADMIN_TOKEN_KEY)
   } catch {
     return null
-  } finally {
-    clearTimeout(timer)
   }
 }
 
 /** The content every page renders from. Filled in by main.ts before the page is drawn. */
 export const SITE_CONTENT: SiteContentData = structuredClone(BUILT_CONTENT)
 
-/** The published edits as loaded on this page. */
-export let PUBLISHED_EDITS: SiteEdits | null = null
-
-export function setSiteContent(content: SiteContentData, published: SiteEdits | null): void {
+export function setSiteContent(content: SiteContentData): void {
   for (const k of Object.keys(SITE_CONTENT)) delete (SITE_CONTENT as unknown as Json)[k]
   Object.assign(SITE_CONTENT, structuredClone(content))
-  PUBLISHED_EDITS = published
 }
