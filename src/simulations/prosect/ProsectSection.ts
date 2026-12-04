@@ -18,16 +18,29 @@ const INSTALLER: Record<Desktop, RegExp> = {
 }
 
 /**
- * App screenshots, captured at 2x from small app windows (e2e/site-shots.spec.ts in the Prosect repo) so the
- * app's own text is shown at close to its real size. Width and height are the image's CSS size (half its pixels).
+ * App screenshots (e2e/site-shots.spec.ts in the Prosect repo): the app laid out in a 1000x625 window and rendered
+ * at 2.5x, shown about 1150 px wide, so the app's own text appears a little larger than in the app itself. Small
+ * screens get the phone app instead (390x844 at 3x), which stays readable at phone width. w and h are CSS sizes.
  */
 const SHOT = {
-  hero: { src: 'explore-body.webp', w: 1280, h: 800, alt: 'Prosect showing the skeleton and muscles of the whole body in 3D, with biceps brachii selected and its facts beside the model' },
-  s1: { src: 'lesson-build-up.webp', w: 832, h: 700, alt: 'A Prosect lesson introducing teres major: its origin on the scapula glows green and its insertion on the humerus glows purple, with its facts and the origin of its name' },
-  s2: { src: 'quiz-pins.webp', w: 832, h: 700, alt: 'A Prosect pin-labelling round on the shoulder muscles, with numbered pins on the model and the names to place' },
-  s3: { src: 'explore-aortic-arch.webp', w: 832, h: 700, alt: 'Prosect showing the arch of the aorta highlighted inside a see-through chest' },
-  phone: { src: 'phone-lesson.webp', w: 390, h: 844, alt: 'Prosect on an iPhone, teaching biceps brachii with its origin and insertion bones lit' },
+  hero: {
+    src: 'hero.webp', w: 1000, h: 625,
+    alt: 'A Prosect lesson introducing biceps brachii: its origin on the scapula glows green and its insertion on the radius glows purple, with its facts and the origin of its name',
+    phone: 'phone-hero.webp',
+  },
+  s1: {
+    src: 'lesson.webp', w: 932, h: 625,
+    alt: 'A Prosect lesson introducing teres major: its origin on the scapula glows green and its insertion on the humerus glows purple, with its facts and the origin of its name',
+    phone: 'phone-lesson.webp',
+  },
+  s2: { src: 'pins.webp', w: 932, h: 625, alt: 'A Prosect pin-labelling round on the shoulder muscles, with numbered pins on the model and the names to place', phone: 'phone-pins.webp' },
+  s3: {
+    src: 'explore.webp', w: 932, h: 625,
+    alt: 'Prosect Explore with the bones, arteries, veins and nerves of the chest shown and the clavicle selected, with the origin of its name',
+    phone: 'phone-explore.webp',
+  },
 } as const
+const PHONE = { w: 390, h: 844 }
 
 const ICON = {
   windows: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -75,19 +88,22 @@ async function linkLatestInstallers(container: HTMLElement, mine: Platform): Pro
   }
 }
 
-/** A screenshot of the app: `chrome` adds a window title bar (whole-window shots only). */
+/** A screenshot of the app; on small screens the phone app's version. `chrome` adds a window title bar. */
 function shot(key: keyof typeof SHOT, opts: { chrome?: boolean; eager?: boolean } = {}): string {
   const s = SHOT[key]
   return `
-    <figure class="relative rounded-lg sm:rounded-2xl overflow-hidden bg-[#121419] ring-1 ring-white/10 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+    <figure class="relative mx-auto max-w-[360px] sm:max-w-none rounded-[1.75rem] sm:rounded-2xl overflow-hidden bg-[#121419] ring-1 ring-white/10 shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
       ${
         opts.chrome
-          ? `<div class="flex items-center gap-1 sm:gap-2 px-2.5 sm:px-4 h-4 sm:h-9 border-b border-white/[0.06] bg-[#181a20]" aria-hidden="true">
-               <span class="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-white/[0.12]"></span><span class="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-white/[0.12]"></span><span class="w-1.5 h-1.5 sm:w-3 sm:h-3 rounded-full bg-white/[0.12]"></span>
+          ? `<div class="hidden sm:flex items-center gap-2 px-4 h-9 border-b border-white/[0.06] bg-[#181a20]" aria-hidden="true">
+               <span class="w-3 h-3 rounded-full bg-white/[0.12]"></span><span class="w-3 h-3 rounded-full bg-white/[0.12]"></span><span class="w-3 h-3 rounded-full bg-white/[0.12]"></span>
              </div>`
           : ''
       }
-      <img src="${IMG}/${s.src}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto" />
+      <picture>
+        <source media="(max-width: 639px)" srcset="${IMG}/${s.phone}" width="${PHONE.w}" height="${PHONE.h}" />
+        <img src="${IMG}/${s.src}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" ${opts.eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="block w-full h-auto" />
+      </picture>
     </figure>`
 }
 
@@ -146,7 +162,7 @@ function platformCard(platform: Platform, mine: Platform): string {
         <h3 data-edit-key="prosect.download.${platform}.name" class="text-lg font-semibold text-white">${esc(p.name)}</h3>
       </div>
       <p data-edit-box data-edit-key="prosect.download.${platform}.requirement" class="mt-3 text-sm text-slate-400 leading-relaxed min-h-[2.75rem]">${esc(p.requirement)}</p>
-      <div class="mt-6 flex flex-col gap-2.5">${action}</div>
+      <div class="mt-6 flex flex-col justify-center gap-2.5 md:min-h-[8.25rem]">${action}</div>
       <details class="group mt-6 pt-5 border-t border-white/[0.07]">
         <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-medium text-slate-300 hover:text-white [&::-webkit-details-marker]:hidden">
           <span data-edit-key="prosect.download.stepsLabel">${esc(d.stepsLabel)}</span>
@@ -176,16 +192,18 @@ export function mountProsectSection(container: HTMLElement): void {
     .map((k, i) => {
       const s = c.showcase[k]
       return `
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-          <div class="lg:col-span-4 ${i % 2 ? 'lg:order-last' : ''}">
-            <p class="flex items-center gap-3 text-sm font-medium text-emerald-300">
-              <span class="font-mono text-xs text-emerald-400/60">0${i + 1}</span>
-              <span data-edit-box data-edit-key="prosect.showcase.${k}.kicker">${esc(s.kicker)}</span>
-            </p>
-            <h2 data-edit-box data-edit-key="prosect.showcase.${k}.title" class="mt-4 text-3xl sm:text-[2.1rem] font-semibold tracking-tight text-white leading-[1.12] text-balance">${esc(s.title)}</h2>
-            <p data-edit-box data-edit-key="prosect.showcase.${k}.text" class="mt-5 text-base sm:text-[17px] text-slate-400 leading-relaxed whitespace-pre-line text-pretty">${esc(s.text)}</p>
+        <div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
+            <div class="lg:col-span-6">
+              <p class="flex items-center gap-3 text-sm font-medium text-emerald-300">
+                <span class="font-mono text-xs text-emerald-400/60">0${i + 1}</span>
+                <span data-edit-box data-edit-key="prosect.showcase.${k}.kicker">${esc(s.kicker)}</span>
+              </p>
+              <h2 data-edit-box data-edit-key="prosect.showcase.${k}.title" class="mt-4 text-3xl sm:text-[2.6rem] font-semibold tracking-tight text-white leading-[1.08] text-balance">${esc(s.title)}</h2>
+            </div>
+            <p data-edit-box data-edit-key="prosect.showcase.${k}.text" class="lg:col-span-5 lg:col-start-8 text-base sm:text-[17px] text-slate-400 leading-relaxed whitespace-pre-line text-pretty">${esc(s.text)}</p>
           </div>
-          <div class="lg:col-span-8">${shot(k)}</div>
+          <div class="mt-10 sm:mt-12 max-w-6xl mx-auto">${shot(k)}</div>
         </div>`
     })
     .join('')
@@ -204,14 +222,14 @@ export function mountProsectSection(container: HTMLElement): void {
   container.innerHTML = `
     <div class="max-w-7xl mx-auto px-5 sm:px-8">
 
-      <section class="pt-16 sm:pt-24 text-center">
+      <section class="pt-14 sm:pt-20 text-center">
         <div class="inline-flex items-center gap-2.5 rounded-full bg-white/[0.04] ring-1 ring-white/10 pl-1.5 pr-4 py-1.5">
           <img src="${IMG}/icon.png" alt="" width="28" height="28" class="w-7 h-7 rounded-full" />
           <span data-edit-box data-edit-key="prosect.hero.eyebrow" class="text-[13px] font-medium text-slate-300">${esc(c.hero.eyebrow)}</span>
         </div>
-        <h1 data-edit-box data-edit-key="prosect.hero.title" class="mt-8 mx-auto max-w-4xl text-[2.75rem] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.03em] text-white leading-[1.02] text-balance">${esc(c.hero.title)}</h1>
-        <p data-edit-box data-edit-key="prosect.hero.tagline" class="mt-7 mx-auto max-w-2xl text-lg sm:text-xl text-slate-400 leading-relaxed text-balance">${esc(c.hero.tagline)}</p>
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <h1 data-edit-box data-edit-key="prosect.hero.title" class="mt-7 mx-auto max-w-4xl text-[2.75rem] sm:text-6xl lg:text-7xl font-semibold tracking-[-0.03em] text-white leading-[1.02] text-balance">${esc(c.hero.title)}</h1>
+        <p data-edit-box data-edit-key="prosect.hero.tagline" class="mt-6 mx-auto max-w-2xl text-lg sm:text-xl text-slate-400 leading-relaxed text-balance">${esc(c.hero.tagline)}</p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
           ${primaryButton(mine)}
           <a href="#how" class="inline-flex items-center gap-2 h-12 px-6 rounded-full text-[15px] font-medium text-slate-200 ring-1 ring-inset ring-white/15 hover:bg-white/[0.05] transition">
             <span data-edit-key="prosect.hero.secondaryLabel">${esc(c.hero.secondaryLabel)}</span>
@@ -227,7 +245,7 @@ export function mountProsectSection(container: HTMLElement): void {
             .map((p) => `<a href="#get-${p}" class="text-slate-200 hover:text-emerald-300 underline decoration-white/20 underline-offset-4 transition">${esc(c.download[p].name)}</a>`)
             .join(' <span class="text-slate-600 px-0.5">·</span> ')}
         </p>
-        <div class="relative mt-16 sm:mt-20">
+        <div class="relative mt-14 sm:mt-16 max-w-6xl mx-auto">
           <div aria-hidden="true" class="absolute inset-x-[8%] -top-10 bottom-1/3 bg-[radial-gradient(closest-side,rgba(16,185,129,0.22),transparent)] blur-3xl"></div>
           <div class="relative">${shot('hero', { chrome: true, eager: true })}</div>
         </div>
@@ -239,8 +257,8 @@ export function mountProsectSection(container: HTMLElement): void {
 
       <section class="mt-24 sm:mt-32 relative overflow-hidden rounded-[2rem] ring-1 ring-white/[0.08] bg-[linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,255,255,0.01))]">
         <div aria-hidden="true" class="absolute -right-24 -top-24 w-[32rem] h-[32rem] bg-[radial-gradient(closest-side,rgba(16,185,129,0.16),transparent)]"></div>
-        <div class="relative grid grid-cols-1 md:grid-cols-2 gap-10 px-7 sm:px-14 pt-12 sm:pt-16">
-          <div class="md:pb-16 self-center">
+        <div class="relative grid grid-cols-1 md:grid-cols-2 items-center gap-10 px-7 sm:px-14 py-12 sm:py-14">
+          <div>
             <p data-edit-box data-edit-key="prosect.phone.kicker" class="text-sm font-medium text-emerald-300">${esc(c.phone.kicker)}</p>
             <h2 data-edit-box data-edit-key="prosect.phone.title" class="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.1] text-balance">${esc(c.phone.title)}</h2>
             <p data-edit-box data-edit-key="prosect.phone.text" class="mt-5 text-base sm:text-[17px] text-slate-400 leading-relaxed text-pretty max-w-md">${esc(c.phone.text)}</p>
@@ -252,11 +270,9 @@ export function mountProsectSection(container: HTMLElement): void {
                    </a>`
             }</div>
           </div>
-          <div class="flex justify-center md:justify-end md:pr-6">
-            <div class="w-[300px] sm:w-[360px] h-[480px] sm:h-[580px] overflow-hidden">
-              <div class="rounded-t-[3rem] bg-[#0c0d10] p-3 pb-0 ring-1 ring-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
-                <img src="${IMG}/${SHOT.phone.src}" alt="${esc(SHOT.phone.alt)}" width="${SHOT.phone.w}" height="${SHOT.phone.h}" loading="lazy" decoding="async" class="block w-full h-auto rounded-t-[2.35rem]" />
-              </div>
+          <div class="hidden md:flex justify-center">
+            <div class="w-[290px] rounded-[3rem] bg-[#0c0d10] p-3 ring-1 ring-white/15 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)]">
+              <img src="${IMG}/phone-explore.webp" alt="${esc(SHOT.s3.alt.replace('Prosect Explore', 'Prosect on an iPhone'))}" width="${PHONE.w}" height="${PHONE.h}" loading="lazy" decoding="async" class="block w-full h-auto rounded-[2.35rem]" />
             </div>
           </div>
         </div>
