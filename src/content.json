@@ -91,74 +91,85 @@
     }
   },
   "prosect": {
-    "eyebrow": "",
-    "title": "Prosect: 3D Anatomy Learning App",
-    "description": "Prosect is a free app for anyone who wants to learn human anatomy, whether you're a student, a teacher, an artist or just curious. Instead of flashcards, it teaches on a full 3D model of the human body: you rotate the model, click structures to identify them, and work through guided lessons that build each region up layer by layer.\n\nThe model includes bones, muscles, organs, arteries, veins, nerves and the spinal cord, built from the BodyParts3D and Z-Anatomy open anatomy datasets. Every label comes from the source data, and the build checks positions and left/right sides automatically so that what you learn is accurate.",
+    "hero": {
+      "eyebrow": "Free for Windows, Mac and iPhone",
+      "title": "Learn human anatomy in 3D.",
+      "tagline": "Rotate a full model of the human body, click any structure to name it, and work through guided lessons that build each region up one layer at a time.",
+      "alsoLabel": "Also for"
+    },
+    "showcase": {
+      "s1": {
+        "kicker": "Guided lessons",
+        "title": "Built up one structure at a time",
+        "text": "Each lesson assembles a region on the skeleton, deepest muscle first. As a muscle appears, the bones it starts from glow green and the bones it attaches to glow purple, with its action and nerve supply alongside."
+      },
+      "s2": {
+        "kicker": "Quizzes on the model",
+        "title": "Test yourself where it counts",
+        "text": "Quick checks ask you to find a structure, name it, or recall its nerve, origin or insertion. Look-alikes are shown side by side, and lessons end with pin labelling and a layer-by-layer dissection."
+      },
+      "s3": {
+        "kicker": "Explore",
+        "title": "Every system, inside and out",
+        "text": "Switch bones, muscles, organs, arteries, veins, nerves and the brain on and off. Click anything for its key facts, or use X-ray to see what lies underneath."
+      }
+    },
     "features": {
       "f1": {
-        "title": "Guided lessons",
-        "text": "Lessons for every region of the body, grouped by system, that introduce structures a few at a time and then quiz you on them."
+        "title": "Spaced review",
+        "text": "Daily reviews bring each structure back just before you would forget it, graded from your answers."
       },
       "f2": {
-        "title": "Click to identify",
-        "text": "Click any structure on the 3D model to see its name, or find a named structure on the model yourself."
+        "title": "Checked facts",
+        "text": "Origin, insertion, action and nerve supply for every taught muscle, cross-checked against an independent source."
       },
       "f3": {
-        "title": "Practice and review",
-        "text": "Shuffled quizzes and a comprehensive review of everything you have learned, so you are not just memorizing an order."
+        "title": "Accurate by design",
+        "text": "Every label comes from the source anatomy data, and automated checks confirm positions and left and right sides."
       },
       "f4": {
-        "title": "Muscle facts",
-        "text": "Origin, insertion, innervation and action for each muscle, reviewed against reference sources."
-      },
-      "f5": {
-        "title": "Windows, Mac and iPhone",
-        "text": "Desktop apps for Windows and Mac, and a web app you can add to your iPhone's Home Screen. All of them work offline once you've signed in."
-      },
-      "f6": {
-        "title": "Progress that follows you",
-        "text": "Sign in with a free account and your progress stays in sync between your computer and your phone."
+        "title": "Synced everywhere",
+        "text": "A free account keeps your progress in step between your computer and your phone."
       }
     },
     "download": {
       "title": "Download Prosect",
-      "subtitle": "Free. The Windows app updates itself automatically; the Mac app tells you when a new version is out.",
+      "subtitle": "Free on every platform. Pick yours.",
       "windows": {
-        "badge": "WINDOWS 10 / 11 (x64)",
-        "buttonLabel": "Download for Windows (.exe)"
+        "name": "Windows",
+        "requirement": "Windows 10 or 11, 64-bit",
+        "buttonLabel": "Download for Windows"
       },
       "mac": {
-        "badge": "macOS 11 OR LATER · APPLE SILICON & INTEL",
-        "buttonLabel": "Download for Mac (.dmg)"
+        "name": "Mac",
+        "requirement": "macOS 11 or later, Apple silicon and Intel",
+        "buttonLabel": "Download for Mac"
       },
+      "iphone": {
+        "name": "iPhone",
+        "requirement": "Runs in Safari, no App Store needed",
+        "buttonLabel": "Open Prosect for iPhone",
+        "url": "https://bennorbom.github.io/Prosect/"
+      },
+      "stepsLabel": "Installation steps",
       "releasesLabel": "All versions and release notes"
     },
-    "phone": {
-      "title": "Use it on iPhone",
-      "text": "No download needed: Prosect also runs in Safari and can be added to your Home Screen like an app.",
-      "buttonLabel": "Open Prosect for iPhone",
-      "url": "https://bennorbom.github.io/Prosect/"
-    },
     "install": {
-      "title": "How to install",
       "windows": {
-        "title": "Windows",
-        "step1": "Click Download for Windows above. Your browser saves a file named Prosect-Setup followed by the version number.",
+        "step1": "Click Download for Windows. Your browser saves a file named Prosect-Setup followed by the version number.",
         "step2": "Open the downloaded file. Because the installer is not code-signed, Windows may show \"Windows protected your PC\". Click More info, then Run anyway.",
         "step3": "If the installer asks who to install for, choose Only for me (no administrator password needed). Keep the suggested folder and click Install.",
         "step4": "Open Prosect from the desktop shortcut or the Start menu, then sign in or create a free account.",
         "step5": ""
       },
       "mac": {
-        "title": "Mac",
-        "step1": "Click Download for Mac above. Your browser saves a file named Prosect followed by the version number, ending in .dmg. It runs on both Apple Silicon and Intel Macs.",
+        "step1": "Click Download for Mac. Your browser saves a file named Prosect followed by the version number, ending in .dmg. It runs on both Apple silicon and Intel Macs.",
         "step2": "Open the downloaded file and drag Prosect onto the Applications folder.",
         "step3": "Open Prosect from Applications. The app is not signed by Apple, so the first time macOS says it can't verify it: click Done, open System Settings → Privacy & Security, scroll down and click Open Anyway, then confirm.",
         "step4": "If macOS instead says Prosect \"is damaged and can't be opened\", open Terminal, run xattr -cr /Applications/Prosect.app and open it again.",
         "step5": ""
       },
       "iphone": {
-        "title": "iPhone",
         "step1": "Open bennorbom.github.io/Prosect in Safari.",
         "step2": "Tap the Share button, then Add to Home Screen, then Add.",
         "step3": "Open Prosect from your Home Screen and sign in or create a free account. The 3D model downloads the first time; after that it works offline.",
