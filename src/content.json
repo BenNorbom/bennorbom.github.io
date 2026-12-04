@@ -94,30 +94,31 @@
     "hero": {
       "eyebrow": "Free for Windows, Mac and iPhone",
       "title": "Learn human anatomy in 3D.",
-      "tagline": "Rotate a full model of the human body, click any structure to name it, and work through guided lessons that build each region up one layer at a time.",
+      "tagline": "Rotate a full model of the human body, tap any structure to name it, and learn each region through guided lessons that build it up one layer at a time.",
+      "secondaryLabel": "See how it works",
       "alsoLabel": "Also for"
     },
     "showcase": {
       "s1": {
         "kicker": "Guided lessons",
         "title": "Built up one structure at a time",
-        "text": "Each lesson assembles a region on the skeleton, deepest muscle first. As a muscle appears, the bones it starts from glow green and the bones it attaches to glow purple, with its action and nerve supply alongside."
+        "text": "Each lesson assembles a region on the skeleton, deepest muscle first. As a muscle appears, the bone it starts from glows green and the bone it attaches to glows purple, with its action and nerve supply alongside."
       },
       "s2": {
         "kicker": "Quizzes on the model",
-        "title": "Test yourself where it counts",
-        "text": "Quick checks ask you to find a structure, name it, or recall its nerve, origin or insertion. Look-alikes are shown side by side, and lessons end with pin labelling and a layer-by-layer dissection."
+        "title": "Test yourself on the body itself",
+        "text": "Quick checks ask you to find a structure, name it, or recall its nerve, origin or insertion. Lessons end with a pin-labelling round and a layer-by-layer dissection."
       },
       "s3": {
         "kicker": "Explore",
         "title": "Every system, inside and out",
-        "text": "Switch bones, muscles, organs, arteries, veins, nerves and the brain on and off. Click anything for its key facts, or use X-ray to see what lies underneath."
+        "text": "Turn bones, muscles, organs, arteries, veins, nerves and the brain on and off. Select anything for its key facts, or see through the outer layers to what lies beneath."
       }
     },
     "features": {
       "f1": {
         "title": "Spaced review",
-        "text": "Daily reviews bring each structure back just before you would forget it, graded from your answers."
+        "text": "Daily reviews bring each structure back just before you would forget it, scheduled from your answers."
       },
       "f2": {
         "title": "Checked facts",
@@ -128,13 +129,13 @@
         "text": "Every label comes from the source anatomy data, and automated checks confirm positions and left and right sides."
       },
       "f4": {
-        "title": "Synced everywhere",
-        "text": "A free account keeps your progress in step between your computer and your phone."
+        "title": "Names explained",
+        "text": "Unfamiliar names are broken into their Latin and Greek roots, so interosseous becomes \"between two bones\"."
       }
     },
     "download": {
-      "title": "Download Prosect",
-      "subtitle": "Free on every platform. Pick yours.",
+      "title": "Get Prosect",
+      "subtitle": "Free on every platform.",
       "windows": {
         "name": "Windows",
         "requirement": "Windows 10 or 11, 64-bit",
@@ -146,10 +147,11 @@
         "buttonLabel": "Download for Mac"
       },
       "iphone": {
-        "name": "iPhone",
-        "requirement": "Runs in Safari, no App Store needed",
-        "buttonLabel": "Open Prosect for iPhone",
-        "url": "https://bennorbom.github.io/Prosect/"
+        "name": "iPhone & iPad",
+        "requirement": "Installs from Safari to your Home Screen. No App Store needed.",
+        "buttonLabel": "Install on iPhone",
+        "url": "https://bennorbom.github.io/Prosect/",
+        "qrNote": "Scan with your iPhone camera, then follow the steps in Safari."
       },
       "stepsLabel": "Installation steps",
       "releasesLabel": "All versions and release notes"
@@ -170,18 +172,37 @@
         "step5": ""
       },
       "iphone": {
-        "step1": "Open bennorbom.github.io/Prosect in Safari.",
-        "step2": "Tap the Share button, then Add to Home Screen, then Add.",
+        "step1": "On your iPhone or iPad, open bennorbom.github.io/Prosect in Safari, or scan the code above.",
+        "step2": "Tap the Share button, then Add to Home Screen. If you see Open as Web App, leave it on, then tap Add.",
         "step3": "Open Prosect from your Home Screen and sign in or create a free account. The 3D model downloads the first time; after that it works offline.",
         "step4": ""
       },
       "updates": {
         "title": "Updates and your progress",
-        "text": "The Windows app checks for updates when it starts, downloads them in the background and shows Restart to update when one is ready. The Mac app shows a Download button when a new version is out: install it the same way as the first time. The iPhone app updates the next time you open it with an internet connection. Your progress is saved to your account and kept through every update."
+        "text": "The Windows app checks for updates when it starts, downloads them in the background and shows Restart to update when one is ready. The Mac app shows a Download button when a new version is out: install it the same way as the first time. The iPhone app updates itself the next time you open it with an internet connection. Your progress is saved to your account and kept through every update."
       }
     },
     "credits": "3D models: BodyParts3D, © The Database Center for Life Science (CC BY 4.0 and CC BY-SA 2.1 JP), and Z-Anatomy by Gauthier Kervyn and contributors (CC BY-SA 4.0). Anatomical information is for study and is not medical advice.",
-    "sourceLabel": "Source code on GitHub"
+    "sourceLabel": "Source code on GitHub",
+    "stats": {
+      "s1": {
+        "value": "1,088",
+        "label": "structures in the model"
+      },
+      "s2": {
+        "value": "76",
+        "label": "guided lessons"
+      },
+      "s3": {
+        "value": "8",
+        "label": "body regions, head to toe"
+      }
+    },
+    "phone": {
+      "kicker": "iPhone and iPad",
+      "title": "An app on your Home Screen",
+      "text": "Add Prosect to your Home Screen from Safari. It opens full screen, works offline, and your free account keeps your progress in step with your computer."
+    }
   },
   "textOverrides": {}
 }
