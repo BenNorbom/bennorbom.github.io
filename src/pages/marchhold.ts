@@ -1,13 +1,13 @@
 import { esc } from '../layout'
 import { SITE_CONTENT } from '../siteContent'
 
-const SCREENSHOT_VERSION = '1.0.3'
+const SCREENSHOT_VERSION = '1.0.3-volley'
 
 const GAMEPLAY_IMAGES = {
   orders: { file: 'orders', alt: 'Selected villagers with the gather wood order typed in the command box' },
   food: { file: 'food', alt: 'Villagers tending rows of crops with their food group selected' },
   build: { file: 'build', alt: 'A green hut placement preview beside buildings in the settlement' },
-  battle: { file: 'grand-army-battle', alt: 'Blue and red armies clash across a wide field in Grand Army mode' },
+  battle: { file: 'grand-army-battle', alt: 'Arrows fly over the blue and red armies in Grand Army mode' },
 } satisfies Record<keyof typeof SITE_CONTENT.marchhold.gameplay, { file: string; alt: string }>
 
 function screenshot(file: string): string {
@@ -39,7 +39,7 @@ export function mountMarchHold(section: HTMLElement): void {
     <article class="mx-auto max-w-[1440px] px-4 py-6 text-stone-100 sm:px-8 sm:py-10 lg:pb-20">
       <section aria-labelledby="marchhold-title" class="relative isolate overflow-hidden rounded-2xl border border-stone-800 bg-stone-900 md:min-h-[34rem] lg:min-h-[39rem]">
         <img src="${screenshot('battlefield')}" width="1920" height="1080" fetchpriority="high"
-          alt="A first-person view of the red and blue armies on an open battlefield"
+          alt="A first-person view of arrows in flight above two armies on an open battlefield"
           class="block aspect-video h-auto w-full object-cover md:absolute md:inset-0 md:h-full md:object-[center_58%]">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,10,9,0.98)_0%,rgba(12,10,9,0.91)_24%,rgba(12,10,9,0.56)_43%,transparent_77%)] md:block"></div>
         <div class="relative px-5 py-7 sm:px-8 sm:py-9 md:flex md:min-h-[34rem] md:max-w-[34rem] md:flex-col md:justify-center md:py-12 lg:min-h-[39rem] lg:pl-14">
