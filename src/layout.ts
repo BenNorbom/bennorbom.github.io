@@ -12,9 +12,9 @@ export const PAGE_HREF: Record<PageId, string> = {
   home: '/',
   research: '/research/',
   anatomy: '/anatomy/',
+  marchhold: '/marchhold/',
   'black-hole': '/black-hole/',
   'project-64': '/project-64/',
-  marchhold: '/marchhold/',
   admin: '/admin/', // the site owner's sign-in (not in the menu)
 }
 
@@ -55,9 +55,9 @@ export function renderHeader(current: PageId): string {
         ${navLink('home', current, 'nav.home', nav.home)}
         ${navLink('research', current, 'nav.dbsResearch', nav.dbsResearch)}
         ${navLink('anatomy', current, 'nav.prosect', nav.prosect)}
+        ${navLink('marchhold', current, 'nav.marchhold', nav.marchhold)}
         ${navLink('black-hole', current, 'nav.blackHole', nav.blackHole)}
         ${navLink('project-64', current, 'nav.project64', nav.project64)}
-        ${navLink('marchhold', current, 'nav.marchhold', nav.marchhold)}
         <span class="hidden lg:block w-px h-5 bg-slate-800 mx-1"></span>
         <a href="${identity.githubUrl}" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile"
            class="hidden lg:inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition">${GITHUB_ICON}<span>GitHub</span></a>

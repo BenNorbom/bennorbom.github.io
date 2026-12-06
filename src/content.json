@@ -215,16 +215,33 @@
     "title": "MarchHold",
     "lead": "Walk among your settlers, give orders, and grow a campfire settlement into a fortified town. Command your army from the field in this first-person medieval strategy game.",
     "download": "Download for Windows",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics",
     "size": "70.3 MB",
-    "installer": "https://github.com/BenNorbom/MarchHold/releases/download/v1.0.0/MarchHold-Setup-1.0.0.exe",
-    "notes": "https://github.com/BenNorbom/MarchHold/releases/tag/v1.0.0",
+    "installer": "https://github.com/BenNorbom/MarchHold/releases/download/v1.0.1/MarchHold-Setup-1.0.1.exe",
+    "notes": "https://github.com/BenNorbom/MarchHold/releases/tag/v1.0.1",
+    "gameplayTitle": "What you can do",
+    "gameplay": {
+      "orders": {
+        "title": "Give orders in first person",
+        "text": "Walk up to a villager or select a crew. Press Enter and type an order like ‘gather wood’."
+      },
+      "food": {
+        "title": "Gather food",
+        "text": "Send villagers to pick berries, hunt, or work the farms. A well-fed settlement works faster and grows."
+      },
+      "build": {
+        "title": "Build up your settlement",
+        "text": "Choose where to put huts, farms, and armories. Raise walls and watchtowers as your village grows."
+      },
+      "battle": {
+        "title": "Lead your army into battle",
+        "text": "Equip your villagers, rally your squads, and lead them into the fight from the field."
+      }
+    },
     "firstTitle": "Your first settlement",
-    "first": "Start with The Founding. Walk up to your villagers, give them a job, and build a farm before the stores run low. Mining and research take your settlement through five ages, from Wood to Gunpowder.",
+    "first": "Learn the basics in The Founding tutorial, then research your way from the Wood Age to Gunpowder in a Standard match.",
     "playTitle": "Choose your match",
-    "play": "Lead your settlers against AI rivals, or challenge a friend in an online 1v1. For a direct-IP match, both players need the same version. The host shares a reachable address.",
-    "previewTitle": "Inside the next update",
-    "preview": "Concept art for v1.1. The proposed command bar shows squad orders, idle villagers, and farm capacity at a glance."
+    "play": "Face AI rivals in Standard or start with a fortified town in Grand Army. You can also challenge a friend in a direct-IP online 1v1 using the same game version."
   }
 }

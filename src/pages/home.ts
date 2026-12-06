@@ -6,8 +6,8 @@ type CardKey = keyof typeof SITE_CONTENT.home.cards
 const CARDS: { key: CardKey; page: PageId; accent: string; glow: string }[] = [
   { key: 'research', page: 'research', accent: 'text-rose-300 border-rose-500/30 hover:border-rose-400/60', glow: 'from-rose-500/15' },
   { key: 'prosect', page: 'anatomy', accent: 'text-emerald-300 border-emerald-500/30 hover:border-emerald-400/60', glow: 'from-emerald-500/15' },
-  { key: 'blackHole', page: 'black-hole', accent: 'text-sky-300 border-sky-500/30 hover:border-sky-400/60', glow: 'from-sky-500/15' },
   { key: 'marchhold', page: 'marchhold', accent: 'text-yellow-200 border-yellow-600/30 hover:border-yellow-400/60', glow: 'from-yellow-600/15' },
+  { key: 'blackHole', page: 'black-hole', accent: 'text-sky-300 border-sky-500/30 hover:border-sky-400/60', glow: 'from-sky-500/15' },
   { key: 'project64', page: 'project-64', accent: 'text-amber-300 border-amber-500/30 hover:border-amber-400/60', glow: 'from-amber-500/15' },
 ]
 
