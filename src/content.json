@@ -220,7 +220,7 @@
     "size": "70.3 MB",
     "installer": "https://github.com/BenNorbom/MarchHold/releases/download/v1.0.1/MarchHold-Setup-1.0.1.exe",
     "notes": "https://github.com/BenNorbom/MarchHold/releases/tag/v1.0.1",
-    "gameplayTitle": "What you can do",
+    "gameplayTitle": "Gameplay",
     "gameplay": {
       "orders": {
         "title": "Give orders in first person",
