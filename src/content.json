@@ -23,7 +23,8 @@
     "blackHole": "Black Hole Simulation",
     "project64": "Project 64",
     "paperButton": "Published Paper",
-    "wallpaperButton": "Download Wallpaper"
+    "wallpaperButton": "Download Wallpaper",
+    "marchhold": "MarchHold"
   },
   "dbs": {
     "eyebrow": "",
@@ -87,6 +88,11 @@
         "title": "Project 64",
         "blurb": "An autonomous chessboard that moves your remote opponent's pieces, with an interactive simulator of its movement planner.",
         "cta": "Try the simulator"
+      },
+      "marchhold": {
+        "title": "MarchHold",
+        "blurb": "A first-person strategy game. Lead settlers from a campfire to a fortified town and command your army from the field.",
+        "cta": "Explore MarchHold"
       }
     }
   },
@@ -204,5 +210,21 @@
       "text": "Add Prosect to your Home Screen from Safari. It opens full screen, works offline, and your free account keeps your progress in step with your computer."
     }
   },
-  "textOverrides": {}
+  "textOverrides": {},
+  "marchhold": {
+    "title": "MarchHold",
+    "lead": "Walk among your settlers, give orders, and grow a campfire settlement into a fortified town. Command your army from the field in this first-person medieval strategy game.",
+    "download": "Download for Windows",
+    "version": "1.0.0",
+    "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics",
+    "size": "70.3 MB",
+    "installer": "https://github.com/BenNorbom/MarchHold/releases/download/v1.0.0/MarchHold-Setup-1.0.0.exe",
+    "notes": "https://github.com/BenNorbom/MarchHold/releases/tag/v1.0.0",
+    "firstTitle": "Your first settlement",
+    "first": "Start with The Founding. Walk up to your villagers, give them a job, and build a farm before the stores run low. Mining and research take your settlement through five ages, from Wood to Gunpowder.",
+    "playTitle": "Choose your match",
+    "play": "Lead your settlers against AI rivals, or challenge a friend in an online 1v1. For a direct-IP match, both players need the same version. The host shares a reachable address.",
+    "previewTitle": "Inside the next update",
+    "preview": "Concept art for v1.1. The proposed command bar shows squad orders, idle villagers, and farm capacity at a glance."
+  }
 }
