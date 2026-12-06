@@ -220,6 +220,7 @@
     "size": "70.3 MB",
     "installer": "https://github.com/BenNorbom/MarchHold/releases/download/v1.0.3/MarchHold-Setup-1.0.3.exe",
     "notes": "https://github.com/BenNorbom/MarchHold/releases/tag/v1.0.3",
+    "gameplayLink": "See gameplay",
     "gameplayTitle": "Gameplay",
     "gameplay": {
       "orders": {
@@ -239,9 +240,12 @@
         "text": "Rally infantry, archers, and cavalry from the field. Grand Army starts each side with 200 villagers ready to equip."
       }
     },
-    "firstTitle": "Your first settlement",
-    "first": "Learn the basics in The Founding tutorial, then research your way from the Wood Age to Gunpowder in a Standard match.",
+    "firstTitle": "The Founding",
+    "first": "Learn to give orders, feed your villagers, and defend your first settlement in the tutorial.",
     "playTitle": "Choose your match",
-    "play": "Face AI rivals in Standard or start with a fortified town in Grand Army. You can also challenge a friend in a direct-IP online 1v1 using the same game version."
+    "soloTitle": "Standard and Grand Army",
+    "play": "Start from a campfire in Standard or a fully researched, fortified town in Grand Army. Both modes support AI rivals.",
+    "onlineTitle": "Online 1v1",
+    "online": "Host or join a direct-IP match with a friend. Both players need the same game version."
   }
 }
