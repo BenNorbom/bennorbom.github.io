@@ -224,7 +224,7 @@
     "gameplay": {
       "orders": {
         "title": "Give orders in first person",
-        "text": "Walk up to a villager or select a crew. Press Enter and type an order like ‘gather wood’."
+        "text": "Simply press Enter and type an order like ‘gather wood’."
       },
       "food": {
         "title": "Gather food",
