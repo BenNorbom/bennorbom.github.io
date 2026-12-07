@@ -15,7 +15,7 @@ function screenshot(file: string): string {
 }
 
 /** The game's opening cinematic, recorded in the engine (MarchHold 1.0.9). */
-const OPENING_VERSION = '1.0.9'
+const OPENING_VERSION = '1.0.9-v2'
 function opening(file: string): string {
   return `/videos/marchhold/${file}?v=${OPENING_VERSION}`
 }
