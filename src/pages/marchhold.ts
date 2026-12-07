@@ -15,7 +15,7 @@ function screenshot(file: string): string {
 }
 
 /** The game's opening cinematic, recorded in the engine (MarchHold 1.0.9). */
-const OPENING_VERSION = '1.0.9-v2'
+const OPENING_VERSION = '1.0.9-v3'
 function opening(file: string): string {
   return `/videos/marchhold/${file}?v=${OPENING_VERSION}`
 }
@@ -51,7 +51,7 @@ export function mountMarchHold(section: HTMLElement): void {
 
   section.innerHTML = `
     <section id="marchhold-opening" aria-labelledby="marchhold-opening-label" class="relative isolate h-[100svh] min-h-[26rem] w-full overflow-hidden bg-black">
-      <video id="marchhold-opening-video" class="absolute inset-0 h-full w-full object-cover" muted playsinline loop preload="auto"
+      <video id="marchhold-opening-video" class="absolute inset-0 h-full w-full object-cover" muted playsinline preload="auto"
         poster="${opening('opening-poster.webp')}" aria-describedby="marchhold-opening-label">
         <source src="${opening('opening-540.mp4')}" type="video/mp4" media="(max-width: 900px)">
         <source src="${opening('opening-900.mp4')}" type="video/mp4">
@@ -158,7 +158,8 @@ export function mountMarchHold(section: HTMLElement): void {
 /**
  * The full-screen opening at the top of the page. It starts muted (browsers only autoplay silent video)
  * and slides up under the translucent header so it fills the whole window. Visitors who ask for
- * reduced motion get the poster and a play button instead of autoplay.
+ * reduced motion get the poster and a play button instead of autoplay. It plays once and stays on the
+ * title at the end; only Watch again starts it over.
  */
 function mountOpening(section: HTMLElement, soundOn: string, soundOff: string): void {
   const hero = section.querySelector<HTMLElement>('#marchhold-opening')!
@@ -181,6 +182,8 @@ function mountOpening(section: HTMLElement, soundOn: string, soundOff: string): 
   }
   video.addEventListener('pause', () => { if (!video.ended && wanted && !document.hidden) play.hidden = false })
   video.addEventListener('playing', () => { play.hidden = true })
+  // Hold the last frame (the title): don't restart on scrolling back or turning the sound on.
+  video.addEventListener('ended', () => { wanted = false })
   if (wanted) start()
   else play.hidden = false
 
@@ -192,7 +195,7 @@ function mountOpening(section: HTMLElement, soundOn: string, soundOff: string): 
   })
   sound.addEventListener('click', () => {
     video.muted = !video.muted
-    if (!video.muted) {
+    if (!video.muted && !video.ended) {
       wanted = true
       start()
     }
