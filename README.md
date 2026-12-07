@@ -23,6 +23,7 @@ Official interactive website showcasing **Benjamin Norbom**'s research, visualiz
 | `/anatomy/` | Prosect download (Windows + Mac) + install instructions | `anatomy/index.html`, `src/simulations/prosect/` |
 | `/black-hole/` | Black hole simulation + wallpaper download | `black-hole/index.html`, `src/simulations/blackhole/` |
 | `/project-64/` | Project 64 simulator | `project-64/index.html`, `src/simulations/project64/` |
+| `/marchhold/` | MarchHold: full-screen opening cinematic, download, gameplay | `marchhold/index.html`, `src/pages/marchhold.ts`, `public/videos/marchhold/` |
 | `/admin/` | Site owner sign-in (turns on text editing in that browser; not in the menu, not indexed) | `admin/index.html`, `src/admin/` |
 
 The header, footer and menu are in `src/layout.ts`. Don't add a page at `/Prosect/`: that address belongs to the Prosect repo's iPhone app (addresses are case-sensitive). `public/prosect/` and `public/AnatomyViz/` only redirect there (AnatomyViz was Prosect's old name).
@@ -72,3 +73,7 @@ npm run build
     ```
 - **Option B — Cloudflare Pages + GitHub Releases (Also 100% Free):**
   - Cloudflare Pages offers unlimited static bandwidth on a global CDN (`benjamin-norbom.pages.dev` or a custom domain like `benjaminnorbom.com`), paired with the same GitHub Release URL for the >25 MB `.exe` wallpaper installer.
+
+## MarchHold opening video
+
+The MarchHold page opens on the game's opening cinematic, full screen and muted, with buttons for sound and replay. The files in `public/videos/marchhold/` are recorded from the game itself with Godot's Movie Maker (see the MarchHold README): `opening-900.mp4` for wider screens, `opening-540.mp4` for phones, and `opening-poster.webp`, which shows before the video loads and for visitors who prefer reduced motion. After replacing them, change `OPENING_VERSION` in `src/pages/marchhold.ts` so browsers fetch the new files.
