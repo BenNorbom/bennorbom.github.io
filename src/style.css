@@ -91,3 +91,17 @@ body.is-mobile-device input[type="range"] {
     font-size: 16px !important;
   }
 }
+
+/* MarchHold opening on a portrait phone: covering the whole screen would crop the film to a
+   sliver and cut its captions, so it plays as a wide band that keeps the middle 59% of each frame. */
+@media (orientation: portrait) {
+  #marchhold-opening-video {
+    inset: auto;
+    left: 50%;
+    top: 44%;
+    width: 170%;
+    max-width: none;
+    height: auto;
+    transform: translate(-50%, -50%);
+  }
+}

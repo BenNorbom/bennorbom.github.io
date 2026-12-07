@@ -246,6 +246,11 @@
     "soloTitle": "Standard and Grand Army",
     "play": "Start from a campfire in Standard or a fully researched, fortified town in Grand Army. Both modes support AI rivals.",
     "onlineTitle": "Online 1v1",
-    "online": "Host or join a direct-IP match with a friend. Both players need the same game version."
+    "online": "Host or join a direct-IP match with a friend. Both players need the same game version.",
+    "cinematicLabel": "The opening, recorded in game",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "replay": "Watch again",
+    "more": "About the game"
   }
 }
