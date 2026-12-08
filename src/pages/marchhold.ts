@@ -1,222 +1,228 @@
+import './marchhold.css'
 import { esc } from '../layout'
 import { SITE_CONTENT } from '../siteContent'
 
-const SCREENSHOT_VERSION = '1.0.3-volley'
+const MEDIA = '/images/marchhold/'
+const CLIPS = '/videos/marchhold/'
 
-const GAMEPLAY_IMAGES = {
-  orders: { file: 'orders', alt: 'Selected villagers with the gather wood order typed in the command box' },
-  food: { file: 'food', alt: 'Villagers tending rows of crops with their food group selected' },
-  build: { file: 'build', alt: 'A green hut placement preview beside buildings in the settlement' },
-  battle: { file: 'grand-army-battle', alt: 'Arrows fly over the blue and red armies in Grand Army mode' },
-} satisfies Record<keyof typeof SITE_CONTENT.marchhold.gameplay, { file: string; alt: string }>
+const playIcon = '<path d="M8 5v14l11-7z" fill="currentColor"/>'
+const pauseIcon = '<path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3"/>'
 
-function screenshot(file: string): string {
-  return `/images/marchhold/${file}.webp?v=${SCREENSHOT_VERSION}`
+function icon(path: string): string {
+  return `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${path}</svg>`
 }
 
-/** The game's opening cinematic, recorded in the engine (MarchHold 1.0.9). */
-const OPENING_VERSION = '1.0.9-v3'
-function opening(file: string): string {
-  return `/videos/marchhold/${file}?v=${OPENING_VERSION}`
+function clip(file: string, label: string, hero = false): string {
+  return `<div class="mh-clip${hero ? ' mh-clip--hero' : ''}">
+    <video muted playsinline loop preload="none" poster="${MEDIA}${file}.webp"
+      data-clip="${file}" aria-label="${esc(label)}"></video>
+    <button class="mh-clip__toggle" type="button" aria-label="Play ${esc(label)}">${icon(playIcon)}</button>
+    <span class="mh-clip__status" role="status" hidden>Video unavailable</span>
+  </div>`
 }
 
-const SOUND_OFF_ICON = `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>`
-const SOUND_ON_ICON = `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`
-const REPLAY_ICON = `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>`
-const PLAY_ICON = `<svg viewBox="0 0 24 24" class="h-9 w-9" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>`
-const DOWN_ICON = `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`
+function image(file: string, alt: string, width: number, height: number): string {
+  return `<img src="${MEDIA}${file}.webp" alt="${esc(alt)}" width="${width}"
+     height="${height}" loading="lazy" decoding="async">`
+}
 
 export function mountMarchHold(section: HTMLElement): void {
   const game = SITE_CONTENT.marchhold
-  const copy = (key: Exclude<keyof typeof game, 'gameplay'>) => `<span data-edit-key="marchhold.${key}">${esc(game[key])}</span>`
-  const features = Object.keys(GAMEPLAY_IMAGES) as (keyof typeof GAMEPLAY_IMAGES)[]
-  const tabs = features.map((key, index) => `
-    <button type="button" id="marchhold-tab-${key}" role="tab" aria-controls="marchhold-panel-${key}"
-      aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}"
-      class="min-h-12 cursor-pointer rounded-lg border border-transparent px-3 py-2 text-sm font-semibold text-stone-300 hover:bg-stone-800 hover:text-white focus-visible:outline-2 focus-visible:outline-amber-200 focus-visible:outline-offset-2 aria-selected:border-amber-200/45 aria-selected:bg-amber-200/12 aria-selected:text-amber-100 sm:text-base">
-      <span data-edit-key="marchhold.gameplay.${key}.title">${esc(game.gameplay[key].title)}</span>
-    </button>`).join('')
-  const panels = features.map((key, index) => {
-    const { file, alt } = GAMEPLAY_IMAGES[key]
-    return `
-      <div id="marchhold-panel-${key}" role="tabpanel" aria-labelledby="marchhold-tab-${key}" tabindex="0" ${index === 0 ? '' : 'hidden'}>
-        <figure class="overflow-hidden rounded-xl border border-stone-700 bg-stone-950">
-          <img src="${screenshot(file)}" width="1920" height="1080" loading="lazy" decoding="async" alt="${esc(alt)}" class="block h-auto w-full">
-          <figcaption data-edit-key="marchhold.gameplay.${key}.text" class="border-t border-stone-700 bg-stone-900 px-5 py-4 leading-relaxed text-stone-200 sm:px-7 sm:py-5">${esc(game.gameplay[key].text)}</figcaption>
-        </figure>
-      </div>`
-  }).join('')
+  const copy = (key: string, value: string) => `<span data-edit-key="marchhold.${key}">${esc(value)}</span>`
+  const online = copy('onlineTitle', game.onlineTitle)
+  const howToPlay = copy('playTitle', game.playTitle)
+  const gameplay = copy('gameplayTitle', game.gameplayTitle)
+  const title = copy('title', game.title)
+  const download = `<a class="mh-button" href="${esc(game.installer)}">${copy('download', game.download)}</a>`
+  const note = (key: 'battle' | 'build' | 'orders', field: 'title' | 'text') =>
+    copy(`gameplay.${key}.${field}`, game.gameplay[key][field])
 
-  const control = 'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-white/25 bg-black/45 px-3.5 py-2 text-sm font-semibold text-stone-100 backdrop-blur-md hover:border-amber-200 hover:text-amber-100 focus-visible:outline-2 focus-visible:outline-amber-200 focus-visible:outline-offset-2'
-
+  section.classList.add('mh-page')
   section.innerHTML = `
-    <section id="marchhold-opening" aria-labelledby="marchhold-opening-label" class="relative isolate h-[100svh] min-h-[26rem] w-full overflow-hidden bg-black">
-      <video id="marchhold-opening-video" class="absolute inset-0 h-full w-full object-cover" muted playsinline preload="auto"
-        poster="${opening('opening-poster.webp')}" aria-describedby="marchhold-opening-label">
-        <source src="${opening('opening-540.mp4')}" type="video/mp4" media="(max-width: 900px)">
-        <source src="${opening('opening-900.mp4')}" type="video/mp4">
-      </video>
-      <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/85 via-black/40 to-transparent"></div>
-      <button type="button" id="marchhold-opening-play" hidden aria-label="Play the opening"
-        class="absolute left-1/2 top-1/2 inline-flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/40 bg-black/55 pl-1 text-amber-100 backdrop-blur-md hover:border-amber-200 hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-amber-200 focus-visible:outline-offset-4">${PLAY_ICON}</button>
-      <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 px-4 pb-5 sm:px-8 sm:pb-7">
-        <div class="flex flex-wrap items-center gap-3">
-          <a href="${esc(game.installer)}" class="inline-flex min-h-11 items-center rounded-lg bg-amber-200 px-4 py-2.5 text-sm font-bold text-stone-950 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-amber-200 focus-visible:outline-offset-2 sm:px-5">${copy('download')}</a>
-          <p id="marchhold-opening-label" class="text-sm text-stone-300 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">${copy('cinematicLabel')}</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="marchhold-opening-sound" aria-pressed="false" class="${control}">
-            <span data-icon>${SOUND_OFF_ICON}</span><span data-label>${copy('soundOn')}</span>
-          </button>
-          <button type="button" id="marchhold-opening-replay" class="${control}">${REPLAY_ICON}<span>${copy('replay')}</span></button>
-          <a href="#marchhold-about" class="${control}"><span>${copy('more')}</span>${DOWN_ICON}</a>
-        </div>
-      </div>
-    </section>
+    <header class="mh-header mh-wrap">
+      <a class="mh-wordmark" href="#marchhold-about">${title}</a>
+      <nav aria-label="MarchHold">
+        <a href="#marchhold-gameplay">${gameplay}</a>
+        <a href="#marchhold-online">${howToPlay}</a>
+      </nav>
+      <a class="mh-button mh-button--small" href="#marchhold-download">${copy('navDownload', game.navDownload)}</a>
+    </header>
 
-    <article id="marchhold-about" class="mx-auto max-w-[1440px] scroll-mt-20 px-4 py-6 text-stone-100 sm:px-8 sm:py-10 lg:pb-20">
-      <section aria-labelledby="marchhold-title" class="relative isolate overflow-hidden rounded-2xl border border-stone-800 bg-stone-900 md:min-h-[34rem] lg:min-h-[39rem]">
-        <img src="${screenshot('battlefield')}" width="1920" height="1080" fetchpriority="high"
-          alt="A first-person view of arrows in flight above two armies on an open battlefield"
-          class="block aspect-video h-auto w-full object-cover md:absolute md:inset-0 md:h-full md:object-[center_58%]">
-        <div aria-hidden="true" class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(12,10,9,0.98)_0%,rgba(12,10,9,0.91)_24%,rgba(12,10,9,0.56)_43%,transparent_77%)] md:block"></div>
-        <div class="relative px-5 py-7 sm:px-8 sm:py-9 md:flex md:min-h-[34rem] md:max-w-[34rem] md:flex-col md:justify-center md:py-12 lg:min-h-[39rem] lg:pl-14">
-          <h1 id="marchhold-title" class="font-serif text-5xl tracking-tight sm:text-6xl lg:text-7xl">${copy('title')}</h1>
-          <p class="mt-4 max-w-[34ch] text-base leading-relaxed text-stone-200 sm:text-lg">${copy('lead')}</p>
-          <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a href="${esc(game.installer)}" class="inline-flex min-h-11 items-center rounded-lg bg-amber-200 px-4 py-2.5 text-sm font-bold text-stone-950 hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-amber-200 focus-visible:outline-offset-2 sm:px-5">${copy('download')}</a>
-            <a href="#marchhold-gameplay" class="inline-flex min-h-11 items-center rounded-lg border border-stone-400/70 bg-stone-950/60 px-4 py-2.5 text-sm font-semibold text-stone-100 hover:border-amber-200 hover:text-amber-100 focus-visible:outline-2 focus-visible:outline-amber-200 focus-visible:outline-offset-2">${copy('gameplayLink')}</a>
+    <main id="marchhold-about">
+      <section aria-labelledby="marchhold-title">
+        <div class="mh-hero-copy mh-wrap">
+          <div>
+            <p class="mh-kicker">${online}</p>
+            <h1 id="marchhold-title">${copy('headline', game.headline)} ${copy('headlineEnd', game.headlineEnd)}</h1>
           </div>
-          <p class="mt-4 text-sm leading-6 text-stone-300">v${copy('version')} · ${copy('size')}<br>${copy('requirements')}</p>
-          <a href="${esc(game.notes)}" class="mt-2 inline-block w-fit text-sm text-amber-200 underline underline-offset-4">Release notes</a>
-        </div>
-      </section>
-
-      <figure class="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-950">
-        <img src="/images/marchhold/title-screen-1.1.1.webp" width="1600" height="900" loading="lazy" decoding="async"
-          alt="MarchHold's slate-and-teal Campaign menu in front of an illustrated village gate at dawn"
-          class="block h-auto w-full">
-        <figcaption class="border-t border-slate-700 px-5 py-4 text-slate-200 sm:px-7">
-          The illustrated title screen pans across the valley as you switch between Campaign, Versus AI, and Online.
-        </figcaption>
-      </figure>
-
-      <section id="marchhold-gameplay" aria-labelledby="marchhold-gameplay-title" class="mx-auto mt-12 max-w-6xl scroll-mt-28 sm:mt-16">
-        <h2 id="marchhold-gameplay-title" class="font-serif text-4xl tracking-tight sm:text-5xl">${copy('gameplayTitle')}</h2>
-        <div class="mt-5 rounded-2xl border border-stone-800 bg-stone-900/80 p-2 sm:mt-6 sm:p-3">
-          <div role="tablist" aria-labelledby="marchhold-gameplay-title" class="mb-2 grid grid-cols-2 gap-2 sm:mb-3 md:grid-cols-4">${tabs}</div>
-          ${panels}
-        </div>
-      </section>
-
-      <section aria-labelledby="marchhold-matches-title" class="mx-auto mt-12 max-w-6xl sm:mt-16">
-        <h2 id="marchhold-matches-title" class="font-serif text-4xl tracking-tight sm:text-5xl">${copy('playTitle')}</h2>
-        <div class="mt-5 overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/80 sm:mt-6">
-          <img src="${screenshot('fortified-town')}" width="1920" height="1080" loading="lazy" decoding="async"
-            alt="A fortified town in Grand Army mode, seen from a stone tower"
-            class="block aspect-video h-auto w-full object-cover object-[center_61%] md:aspect-[5/2]">
-          <div class="grid gap-6 border-t border-stone-800 p-5 sm:p-7 md:grid-cols-3 md:gap-8">
-            <section><h3 class="font-serif text-2xl">${copy('firstTitle')}</h3><p class="mt-2 leading-relaxed text-stone-300">${copy('first')}</p></section>
-            <section><h3 class="font-serif text-2xl">${copy('soloTitle')}</h3><p class="mt-2 leading-relaxed text-stone-300">${copy('play')}</p></section>
-            <section><h3 class="font-serif text-2xl">${copy('onlineTitle')}</h3><p class="mt-2 leading-relaxed text-stone-300">${copy('online')}</p></section>
+          <div class="mh-hero-actions">
+            <p>${copy('lead', game.lead)}</p>
+            <div class="mh-actions">${download}<a class="mh-link" href="#marchhold-online">${howToPlay}</a></div>
           </div>
         </div>
+        <figure class="mh-hero-media">
+          ${clip('archer-volley', 'archer volley', true)}
+          <figcaption class="mh-wrap">${copy('heroCaption', game.heroCaption)}</figcaption>
+        </figure>
       </section>
-    </article>`
 
-  mountOpening(section, game.soundOn, game.soundOff)
+      <section id="marchhold-gameplay" class="mh-wrap mh-showcase" aria-labelledby="marchhold-gameplay-title">
+        <h2 class="mh-section-title" id="marchhold-gameplay-title">${gameplay}</h2>
+        <div class="mh-feature">
+          <div class="mh-feature__copy">
+            <h3>${note('battle', 'title')}</h3>
+            <p>${note('battle', 'text')}</p>
+          </div>
+          ${clip('cavalry-charge', 'cavalry and infantry clash')}
+        </div>
+        <div class="mh-feature mh-feature--reverse">
+          <div class="mh-feature__copy">
+            <h3>${note('build', 'title')}</h3>
+            <p>${note('build', 'text')}</p>
+            <figure class="mh-order">
+              ${image('typed-order', 'The order “gather wood” typed for selected villagers', 560, 104)}
+              <figcaption>${note('orders', 'text')}</figcaption>
+            </figure>
+          </div>
+          ${clip('build-camp', 'village orders and construction')}
+        </div>
+      </section>
 
-  const tabButtons = Array.from(section.querySelectorAll<HTMLButtonElement>('[role="tab"]'))
-  const tabPanels = Array.from(section.querySelectorAll<HTMLElement>('[role="tabpanel"]'))
-  const selectTab = (index: number) => {
-    tabButtons.forEach((button, position) => {
-      const active = index === position
-      button.setAttribute('aria-selected', String(active))
-      button.tabIndex = active ? 0 : -1
-      tabPanels[position].hidden = !active
-    })
-  }
-  tabButtons.forEach((button, index) => {
-    button.addEventListener('click', () => selectTab(index))
-    button.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-      let next: number
-      switch (event.key) {
-        case 'ArrowRight':
-          next = (index + 1) % tabButtons.length
-          break
-        case 'ArrowLeft':
-          next = (index - 1 + tabButtons.length) % tabButtons.length
-          break
-        case 'Home':
-          next = 0
-          break
-        case 'End':
-          next = tabButtons.length - 1
-          break
-        default:
-          return
-      }
-      event.preventDefault()
-      selectTab(next)
-      tabButtons[next].focus()
-    })
-  })
+      <section id="marchhold-online" aria-labelledby="marchhold-online-title">
+        <div class="mh-online-banner">
+          ${image('battle-line', '', 1600, 900)}
+          <div class="mh-wrap"><h2 id="marchhold-online-title">${howToPlay}</h2></div>
+        </div>
+        <div class="mh-online-grid mh-wrap">
+          <article class="mh-online-card">
+            ${image('ranked-menu', 'The MarchHold Online menu with Play Ranked and Rank & Ladder', 870, 288)}
+            <div>
+              <h3>${copy('ranked.title', game.ranked.title)}</h3>
+              <ol>
+                <li>${copy('ranked.open', game.ranked.open)}</li>
+                <li>${copy('ranked.find', game.ranked.find)}</li>
+                <li>${copy('ranked.ladder', game.ranked.ladder)}</li>
+              </ol>
+            </div>
+          </article>
+          <article class="mh-online-card">
+            ${image('private-menu', 'The private room controls in MarchHold with the room code hidden', 560, 474)}
+            <div>
+              <h3>${copy('privateRoom.title', game.privateRoom.title)}</h3>
+              <ol>
+                <li>${copy('privateRoom.create', game.privateRoom.create)}</li>
+                <li>${copy('privateRoom.join', game.privateRoom.join)}</li>
+                <li>${copy('privateRoom.start', game.privateRoom.start)}</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="mh-wrap" id="marchhold-download" aria-labelledby="marchhold-download-title">
+        <div class="mh-download">
+          <div>
+            <h2 id="marchhold-download-title">${copy('downloadTitle', game.downloadTitle)}</h2>
+            <p>v${copy('version', game.version)} · ${copy('size', game.size)} <span class="mh-download__requirements">${copy('requirements', game.requirements)}</span></p>
+          </div>
+          <div class="mh-actions">${download}<a class="mh-link" href="${esc(game.notes)}">${copy('releaseNotes', game.releaseNotes)}</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mh-wrap mh-footer">
+      <a class="mh-wordmark" href="#marchhold-about">${title}</a>
+      <a class="mh-link" href="/">${copy('portfolioLink', game.portfolioLink)}</a>
+    </footer>`
+
+  mountClips(section)
 }
 
-/**
- * The full-screen opening at the top of the page. It starts muted (browsers only autoplay silent video)
- * and slides up under the translucent header so it fills the whole window. Visitors who ask for
- * reduced motion get the poster and a play button instead of autoplay. It plays once and stays on the
- * title at the end; only Watch again starts it over.
- */
-function mountOpening(section: HTMLElement, soundOn: string, soundOff: string): void {
-  const hero = section.querySelector<HTMLElement>('#marchhold-opening')!
-  const video = section.querySelector<HTMLVideoElement>('#marchhold-opening-video')!
-  const play = section.querySelector<HTMLButtonElement>('#marchhold-opening-play')!
-  const sound = section.querySelector<HTMLButtonElement>('#marchhold-opening-sound')!
-  const replay = section.querySelector<HTMLButtonElement>('#marchhold-opening-replay')!
+function mountClips(section: HTMLElement): void {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const narrowScreen = window.matchMedia('(max-width: 767px)')
+  const clips = Array.from(section.querySelectorAll<HTMLVideoElement>('video[data-clip]'), (video) => ({
+    video,
+    button: video.parentElement!.querySelector<HTMLButtonElement>('button')!,
+    status: video.parentElement!.querySelector<HTMLElement>('[role="status"]')!,
+    visible: 0,
+    pausedByViewer: false,
+    blocked: false,
+  }))
+  type Clip = typeof clips[number]
+  let active: Clip | undefined
+  let manual: Clip | undefined
 
-  const header = document.querySelector<HTMLElement>('header')
-  if (header) {
-    const tuck = () => { hero.style.marginTop = `-${header.offsetHeight}px` }
-    tuck()
-    new ResizeObserver(tuck).observe(header)
+  function setButton(item: Clip, playing: boolean): void {
+    item.button.innerHTML = icon(playing ? pauseIcon : playIcon)
+    item.button.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} ${item.video.getAttribute('aria-label')}`)
   }
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let wanted = !reduced            // whether it should be playing when on screen
-  const start = () => {
-    void video.play().then(() => { play.hidden = true }).catch(() => { play.hidden = false })
-  }
-  video.addEventListener('pause', () => { if (!video.ended && wanted && !document.hidden) play.hidden = false })
-  video.addEventListener('playing', () => { play.hidden = true })
-  // Hold the last frame (the title): don't restart on scrolling back or turning the sound on.
-  video.addEventListener('ended', () => { wanted = false })
-  if (wanted) start()
-  else play.hidden = false
-
-  play.addEventListener('click', () => { wanted = true; start() })
-  replay.addEventListener('click', () => {
-    wanted = true
-    video.currentTime = 0
-    start()
-  })
-  sound.addEventListener('click', () => {
-    video.muted = !video.muted
-    if (!video.muted && !video.ended) {
-      wanted = true
-      start()
+  function start(item: Clip): void {
+    const { video } = item
+    if (!video.hasAttribute('src')) {
+      video.src = `${CLIPS}${video.dataset.clip}${narrowScreen.matches ? '-mobile' : ''}.mp4`
     }
-    sound.setAttribute('aria-pressed', String(!video.muted))
-    sound.querySelector('[data-icon]')!.innerHTML = video.muted ? SOUND_OFF_ICON : SOUND_ON_ICON
-    sound.querySelector('[data-label]')!.textContent = video.muted ? soundOn : soundOff
-  })
+    // A pending play() can be interrupted by scrolling or a user pause.
+    void video.play().catch((error: DOMException) => {
+      if (active !== item || error.name === 'AbortError') return
+      item.blocked = true
+      setButton(item, false)
+    })
+  }
 
-  // Pause while scrolled away, so it costs nothing while the visitor reads the rest of the page.
-  new IntersectionObserver(([entry]) => {
-    if (!wanted) return
-    if (entry.isIntersecting) start()
-    else video.pause()
-  }, { threshold: 0.15 }).observe(hero)
+  function updatePlayback(): void {
+    const visible = (item: Clip) => item.visible >= 0.45
+    const allowed = (item: Clip) => !item.pausedByViewer && !item.blocked && !item.video.error
+    if (manual && !visible(manual)) manual = undefined
+    const next = document.hidden ? undefined : manual ?? (reducedMotion.matches ? undefined :
+      clips.filter((item) => visible(item) && allowed(item)).sort((a, b) => b.visible - a.visible)[0])
+
+    if (active === next) return
+    active?.video.pause()
+    active = next
+    if (next) start(next)
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const item = clips.find(({ video }) => video === entry.target)!
+      item.visible = entry.isIntersecting ? entry.intersectionRatio : 0
+    }
+    updatePlayback()
+  }, { threshold: [0, 0.25, 0.45, 0.6, 0.75, 0.9, 1] })
+
+  for (const item of clips) {
+    const { video, button, status } = item
+    video.addEventListener('playing', () => setButton(item, true))
+    video.addEventListener('pause', () => setButton(item, false))
+    video.addEventListener('error', () => {
+      item.blocked = true
+      button.hidden = true
+      status.hidden = false
+      if (manual === item) manual = undefined
+      updatePlayback()
+    })
+    button.addEventListener('click', () => {
+      if (active === item && !item.blocked) {
+        item.pausedByViewer = true
+        manual = undefined
+        updatePlayback()
+        return
+      }
+
+      item.blocked = false
+      item.pausedByViewer = false
+      manual = item
+      if (active === item) start(item)
+      else updatePlayback()
+    })
+    observer.observe(video)
+  }
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) manual = undefined
+    updatePlayback()
+  })
+  document.addEventListener('visibilitychange', updatePlayback)
 }
