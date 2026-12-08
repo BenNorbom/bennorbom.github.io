@@ -92,14 +92,20 @@ export function mountMarchHold(section: HTMLElement): void {
         </div>
       </section>
 
-      <figure class="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-950">
-        <img src="/images/marchhold/title-screen-1.1.1.webp" width="1600" height="900" loading="lazy" decoding="async"
-          alt="MarchHold's slate-and-teal Campaign menu in front of an illustrated village gate at dawn"
-          class="block h-auto w-full">
-        <figcaption class="border-t border-slate-700 px-5 py-4 text-slate-200 sm:px-7">
-          The illustrated title screen pans across the valley as you switch between Campaign, Versus AI, and Online.
-        </figcaption>
-      </figure>
+      <div class="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-2">
+        <figure class="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950">
+          <img src="/images/marchhold/title-screen-1.1.3.webp" width="1600" height="900" loading="lazy" decoding="async"
+            alt="The Training Grounds menu overlooking a timber archery range with straw targets"
+            class="block h-auto w-full">
+          <figcaption class="border-t border-slate-700 px-5 py-4 text-slate-200">Training Grounds opens at the archery range.</figcaption>
+        </figure>
+        <figure class="overflow-hidden rounded-2xl border border-slate-700 bg-slate-950">
+          <img src="/images/marchhold/online-1.1.3.webp" width="1600" height="900" loading="lazy" decoding="async"
+            alt="The Online menu with two armies in the valley above the rank and ladder panels"
+            class="block h-auto w-full">
+          <figcaption class="border-t border-slate-700 px-5 py-4 text-slate-200">See your rank and all six league crests on the Online tab.</figcaption>
+        </figure>
+      </div>
 
       <section id="marchhold-gameplay" aria-labelledby="marchhold-gameplay-title" class="mx-auto mt-12 max-w-6xl scroll-mt-28 sm:mt-16">
         <h2 id="marchhold-gameplay-title" class="font-serif text-4xl tracking-tight sm:text-5xl">${copy('gameplayTitle')}</h2>
