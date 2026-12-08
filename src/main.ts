@@ -16,7 +16,7 @@ const SECTION_BG: Record<Exclude<PageId, 'home'>, string> = {
   anatomy: 'bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.08),transparent_58%)]',
   'black-hole': 'bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.09),transparent_60%)]',
   'project-64': 'bg-[radial-gradient(ellipse_at_top_left,rgba(16,185,129,0.07),transparent_58%)]',
-  marchhold: 'bg-stone-950',
+  marchhold: '',
   admin: '',
 }
 
@@ -39,7 +39,7 @@ async function start(): Promise<void> {
   setSiteContent(content)
 
   const app = document.querySelector<HTMLDivElement>('#app')!
-  app.innerHTML = `
+  app.innerHTML = page === 'marchhold' ? '<div id="page-section"></div>' : `
     ${renderHeader(page)}
     <main class="min-h-[70vh]">
       ${page === 'home' ? renderHome() : `<section id="page-section" class="relative ${SECTION_BG[page]}"></section>`}

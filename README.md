@@ -74,6 +74,6 @@ npm run build
 - **Option B — Cloudflare Pages + GitHub Releases (Also 100% Free):**
   - Cloudflare Pages offers unlimited static bandwidth on a global CDN (`benjamin-norbom.pages.dev` or a custom domain like `benjaminnorbom.com`), paired with the same GitHub Release URL for the >25 MB `.exe` wallpaper installer.
 
-## MarchHold opening video
+## MarchHold gameplay media
 
-The MarchHold page opens on the game's opening cinematic, full screen and muted, with buttons for sound and replay. The files in `public/videos/marchhold/` are recorded from the game itself with Godot's Movie Maker (see the MarchHold README): `opening-900.mp4` for wider screens, `opening-540.mp4` for phones, and `opening-poster.webp`, which shows before the video loads and for visitors who prefer reduced motion. After replacing them, change `OPENING_VERSION` in `src/pages/marchhold.ts` so browsers fetch the new files.
+The MarchHold page shows footage recorded in the game. Keep a desktop MP4, a smaller mobile MP4, and a WebP poster for each of the three loops. Match the file names in the MarchHold page module and keep interface text legible in the gameplay and Online menu captures.
