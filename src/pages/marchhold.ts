@@ -4,6 +4,8 @@ import { SITE_CONTENT } from '../siteContent'
 
 const MEDIA = '/images/marchhold/'
 const CLIPS = '/videos/marchhold/'
+const SUPABASE_URL = 'https://rbuxmccdkgevfnzlmoue.supabase.co'
+const SUPABASE_ANON_KEY = 'sb_publishable_0axNtFXyYeJrQuyIGJDhfA_fPhkUPUN'
 
 const playIcon = '<path d="M8 5v14l11-7z" fill="currentColor"/>'
 const pauseIcon = '<path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3"/>'
@@ -95,24 +97,13 @@ export function mountMarchHold(section: HTMLElement): void {
         </div>
         <div class="mh-online-grid mh-wrap">
           <article class="mh-online-card">
-            ${image('ranked-menu', 'The MarchHold Online menu with Play Ranked and Rank & Ladder', 870, 288)}
+            ${image('ranked-menu', 'The MarchHold Online menu with Play Ranked and Rank & Ladder', 870, 286)}
             <div>
               <h3>${copy('ranked.title', game.ranked.title)}</h3>
               <ol>
                 <li>${copy('ranked.open', game.ranked.open)}</li>
                 <li>${copy('ranked.find', game.ranked.find)}</li>
                 <li>${copy('ranked.ladder', game.ranked.ladder)}</li>
-              </ol>
-            </div>
-          </article>
-          <article class="mh-online-card">
-            ${image('private-menu', 'The private room controls in MarchHold with the room code hidden', 560, 474)}
-            <div>
-              <h3>${copy('privateRoom.title', game.privateRoom.title)}</h3>
-              <ol>
-                <li>${copy('privateRoom.create', game.privateRoom.create)}</li>
-                <li>${copy('privateRoom.join', game.privateRoom.join)}</li>
-                <li>${copy('privateRoom.start', game.privateRoom.start)}</li>
               </ol>
             </div>
           </article>
@@ -136,6 +127,83 @@ export function mountMarchHold(section: HTMLElement): void {
     </footer>`
 
   mountClips(section)
+  mountAccountLink(section)
+}
+
+function mountAccountLink(section: HTMLElement): void {
+  if (!location.hash || location.hash.length < 2) return
+  const params = new URLSearchParams(location.hash.slice(1))
+  const token = params.get('access_token')
+  const err = params.get('error')
+  const errCode = params.get('error_code')
+  const errDesc = params.get('error_description')
+  const linkType = params.get('type')
+  if (!token && !err && !errCode) return
+
+  history.replaceState(null, '', location.pathname + location.search)
+  const banner = document.createElement('div')
+  banner.className = 'mh-account-banner mh-wrap'
+  const header = section.querySelector('header')
+  header?.insertAdjacentElement('afterend', banner)
+
+  if (!token) {
+    const expired = errCode === 'otp_expired'
+    banner.innerHTML = `<div class="mh-account-card mh-account-card--error">
+      <strong>Account link error</strong>
+      <p>${esc(expired ? 'That email link has expired or was already used. Request a new one inside MarchHold.' : (errDesc ?? 'That email link did not work.'))}</p>
+    </div>`
+    return
+  }
+
+  if (linkType !== 'recovery') {
+    banner.innerHTML = `<div class="mh-account-card">
+      <strong>Email confirmed</strong>
+      <p>Your MarchHold account is verified. Return to MarchHold and sign in with your email and password.</p>
+    </div>`
+    return
+  }
+
+  banner.innerHTML = `<form class="mh-account-card mh-account-form">
+    <strong>Set a new MarchHold password</strong>
+    <p>Choose a new password (at least 8 characters), then sign in inside MarchHold.</p>
+    <div class="mh-account-row">
+      <input type="password" minlength="8" required placeholder="New password (8+ characters)" autocomplete="new-password">
+      <button class="mh-button mh-button--small" type="submit">Save password</button>
+    </div>
+    <p class="mh-account-status" role="status" hidden></p>
+  </form>`
+
+  const form = banner.querySelector<HTMLFormElement>('form')!
+  const input = form.querySelector<HTMLInputElement>('input')!
+  const submit = form.querySelector<HTMLButtonElement>('button')!
+  const status = form.querySelector<HTMLElement>('.mh-account-status')!
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    const password = input.value
+    if (password.length < 8) return
+    submit.disabled = true
+    status.hidden = false
+    status.textContent = 'Saving password…'
+    try {
+      const res = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
+        method: 'PUT',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ password }),
+      })
+      const body = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(body?.msg || body?.message || 'Could not update password. Request a new reset link.')
+      input.value = ''
+      status.textContent = 'Password updated! You can now sign in inside MarchHold.'
+    } catch (error) {
+      status.textContent = (error as Error).message
+      submit.disabled = false
+    }
+  })
 }
 
 function mountClips(section: HTMLElement): void {
