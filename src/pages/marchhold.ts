@@ -93,11 +93,11 @@ export function mountMarchHold(section: HTMLElement): void {
       </section>
 
       <figure class="mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-slate-700 bg-slate-950">
-        <img src="/images/marchhold/title-screen-1.1.0.webp" width="1600" height="900" loading="lazy" decoding="async"
+        <img src="/images/marchhold/title-screen-1.1.1.webp" width="1600" height="900" loading="lazy" decoding="async"
           alt="MarchHold's slate-and-teal Campaign menu in front of an illustrated village gate at dawn"
           class="block h-auto w-full">
         <figcaption class="border-t border-slate-700 px-5 py-4 text-slate-200 sm:px-7">
-          The v1.1.0 title screen pans across the valley as you switch between Campaign, Versus AI, and Online.
+          The illustrated title screen pans across the valley as you switch between Campaign, Versus AI, and Online.
         </figcaption>
       </figure>
 
