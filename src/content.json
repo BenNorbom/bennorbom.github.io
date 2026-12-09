@@ -220,11 +220,11 @@
     "navDownload": "Download",
     "download": "Download for Windows",
     "downloadTitle": "Download MarchHold",
-    "version": "1.1.10",
+    "version": "1.1.11",
     "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics",
     "size": "73.9 MB",
-    "installer": "https://github.com/BenNorbom/MarchHold-releases/releases/download/v1.1.10/MarchHold-Setup-1.1.10.exe",
-    "notes": "https://github.com/BenNorbom/MarchHold-releases/releases/tag/v1.1.10",
+    "installer": "https://github.com/BenNorbom/MarchHold-releases/releases/download/v1.1.11/MarchHold-Setup-1.1.11.exe",
+    "notes": "https://github.com/BenNorbom/MarchHold-releases/releases/tag/v1.1.11",
     "releaseNotes": "Release notes",
     "heroCaption": "1v1 gameplay",
     "gameplayTitle": "Gameplay",
@@ -246,7 +246,7 @@
     "ranked": {
       "title": "Ranked 1v1",
       "open": "Open Online from the main menu.",
-      "find": "Select Play Ranked.",
+      "find": "Select Play below Your Rank.",
       "ladder": "Check your progress in Rank & Ladder."
     },
     "privateRoom": {

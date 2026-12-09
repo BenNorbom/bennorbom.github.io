@@ -97,7 +97,7 @@ export function mountMarchHold(section: HTMLElement): void {
         </div>
         <div class="mh-online-grid mh-wrap">
           <article class="mh-online-card">
-            ${image('ranked-menu', 'The MarchHold Online menu with Play Ranked and Rank & Ladder', 1280, 720)}
+            ${image('ranked-menu', 'The MarchHold Ranked menu with Play below Your Rank', 1280, 720)}
             <div>
               <h3>${copy('ranked.title', game.ranked.title)}</h3>
               <ol>
