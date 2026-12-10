@@ -12,7 +12,7 @@ export const PAGE_HREF: Record<PageId, string> = {
   home: '/',
   research: '/research/',
   anatomy: '/anatomy/',
-  marchhold: '/marchhold/',
+  marchhold: 'https://playmarchhold.com/',
   'black-hole': '/black-hole/',
   'project-64': '/project-64/',
   admin: '/admin/', // the site owner's sign-in (not in the menu)

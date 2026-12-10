@@ -21,7 +21,6 @@ export default defineConfig({
         anatomy: path.resolve(__dirname, 'anatomy/index.html'),
         blackHole: path.resolve(__dirname, 'black-hole/index.html'),
         project64: path.resolve(__dirname, 'project-64/index.html'),
-        marchhold: path.resolve(__dirname, 'marchhold/index.html'),
         admin: path.resolve(__dirname, 'admin/index.html'),
       },
     },
