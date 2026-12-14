@@ -7,7 +7,7 @@ import { syncEmptyTextBoxes, watchOverrides } from './textDisplay'
 
 initMobileAdaptation()
 
-const PAGES: PageId[] = ['home', 'research', 'anatomy', 'black-hole', 'project-64', 'marchhold', 'admin']
+const PAGES: PageId[] = ['home', 'research', 'anatomy', 'black-hole', 'project-64', 'admin']
 const requested = document.body.dataset.page as PageId | undefined
 const page: PageId = requested && PAGES.includes(requested) ? requested : 'home'
 
@@ -39,7 +39,7 @@ async function start(): Promise<void> {
   setSiteContent(content)
 
   const app = document.querySelector<HTMLDivElement>('#app')!
-  app.innerHTML = page === 'marchhold' ? '<div id="page-section"></div>' : `
+  app.innerHTML = `
     ${renderHeader(page)}
     <main class="min-h-[70vh]">
       ${page === 'home' ? renderHome() : `<section id="page-section" class="relative ${SECTION_BG[page]}"></section>`}
@@ -53,7 +53,6 @@ async function start(): Promise<void> {
   else if (page === 'anatomy') (await import('./simulations/prosect/ProsectSection')).mountProsectSection(section!)
   else if (page === 'black-hole') (await import('./simulations/blackhole/BlackHoleSection')).mountBlackHoleSection(section!)
   else if (page === 'project-64') (await import('./simulations/project64/Project64Section')).mountProject64Section(section!)
-  else if (page === 'marchhold') (await import('./pages/marchhold')).mountMarchHold(section!)
   else if (page === 'admin') (await import('./admin/adminPage')).mountAdminPage(section!)
   // Jump to an anchor such as /black-hole/#wallpaper-download once the section exists.
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
