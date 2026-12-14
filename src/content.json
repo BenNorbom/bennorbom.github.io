@@ -92,7 +92,7 @@
       "marchhold": {
         "title": "MarchHold",
         "blurb": "A first-person strategy game. Lead settlers from a campfire to a fortified town and command your army from the field.",
-        "cta": "Explore MarchHold"
+        "cta": "Visit playmarchhold.com"
       }
     }
   },
@@ -210,55 +210,5 @@
       "text": "Add Prosect to your Home Screen from Safari. It opens full screen, works offline, and your free account keeps your progress in step with your computer."
     }
   },
-  "textOverrides": {},
-  "marchhold": {
-    "title": "MarchHold",
-    "onlineTitle": "Online 1v1",
-    "headline": "Two commanders.",
-    "headlineEnd": "One valley.",
-    "lead": "Build your settlement and lead your army from the field.",
-    "navDownload": "Download",
-    "download": "Download for Windows",
-    "downloadTitle": "Download MarchHold",
-    "version": "1.4.3",
-    "requirements": "Windows 10 or 11, 64-bit · Vulkan-capable graphics",
-    "size": "279 MB + 2.7 GB model download",
-    "installer": "https://github.com/BenNorbom/MarchHold-releases/releases/download/v1.4.3/MarchHold-Setup-1.4.3.exe",
-    "notes": "https://github.com/BenNorbom/MarchHold-releases/releases/tag/v1.4.3",
-    "releaseNotes": "Release notes",
-    "heroCaption": "Stone Age · Raid at the bronze mine",
-    "gameplayTitle": "Gameplay",
-    "gameplay": {
-      "bronze": {
-        "title": "Bronze Age · Cavalry against pikes",
-        "text": "On your word, General Elric leads bronze lancers against a pike line, while shielded swordsmen and longbow archers close in around the flank."
-      },
-      "iron": {
-        "title": "Iron Age · Hold the pass",
-        "text": "Told to defend the mark, a general holds the approach with swordsmen and pikemen, while armored crossbowmen fire from a stone tower at mounted lancers."
-      },
-      "gunpowder": {
-        "title": "Gunpowder · Breach the hold",
-        "text": "Cannons batter the gated wall that seals the ramp from cliff to cliff. When the gate falls, a general leads infantry and crossbowmen through the breach."
-      },
-      "muster": {
-        "title": "From campfire to muster",
-        "text": "Hand villagers to your generals and tell them what to do: the home general raises a stockpile, and an army general musters spearmen and marches them out."
-      }
-    },
-    "playTitle": "How to play online",
-    "ranked": {
-      "title": "Ranked 1v1",
-      "open": "Open Online from the main menu.",
-      "find": "Select Play below Your Rank.",
-      "ladder": "Check your progress in Rank & Ladder."
-    },
-    "privateRoom": {
-      "title": "Play a friend",
-      "create": "Open Online, select Private Room, then choose Create Room.",
-      "join": "Share the room code. Your friend enters it and selects Join Room.",
-      "start": "Select Start Match once they join."
-    },
-    "portfolioLink": "Back to portfolio"
-  }
+  "textOverrides": {}
 }
