@@ -23,7 +23,7 @@ Official interactive website showcasing **Benjamin Norbom**'s research, visualiz
 | `/anatomy/` | Prosect download (Windows + Mac) + install instructions | `anatomy/index.html`, `src/simulations/prosect/` |
 | `/black-hole/` | Black hole simulation + wallpaper download | `black-hole/index.html`, `src/simulations/blackhole/` |
 | `/project-64/` | Project 64 simulator | `project-64/index.html`, `src/simulations/project64/` |
-| `/marchhold/` | MarchHold: full-screen opening cinematic, download, gameplay | `marchhold/index.html`, `src/pages/marchhold.ts`, `public/videos/marchhold/` |
+| `/marchhold/` | Redirect to https://playmarchhold.com/ (keeps the `#hash` for account links from installed games); the nav link and home card go there directly | `public/marchhold/index.html` |
 | `/admin/` | Site owner sign-in (turns on text editing in that browser; not in the menu, not indexed) | `admin/index.html`, `src/admin/` |
 
 The header, footer and menu are in `src/layout.ts`. Don't add a page at `/Prosect/`: that address belongs to the Prosect repo's iPhone app (addresses are case-sensitive). `public/prosect/` and `public/AnatomyViz/` only redirect there (AnatomyViz was Prosect's old name).
@@ -73,7 +73,3 @@ npm run build
     ```
 - **Option B — Cloudflare Pages + GitHub Releases (Also 100% Free):**
   - Cloudflare Pages offers unlimited static bandwidth on a global CDN (`benjamin-norbom.pages.dev` or a custom domain like `benjaminnorbom.com`), paired with the same GitHub Release URL for the >25 MB `.exe` wallpaper installer.
-
-## MarchHold gameplay media
-
-The MarchHold page shows footage recorded in the game. Keep a desktop MP4, a smaller mobile MP4, and a WebP poster for each of the three loops. Match the file names in the MarchHold page module and keep interface text legible in the gameplay and Online menu captures.
